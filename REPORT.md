@@ -27,7 +27,7 @@ CSS-drawn food, no hotlinking, no placeholders on screen.
 | E1 reduced motion: stage + headline visible, content sections immediate, no errors | PASS |
 | F1 missing `i_flour` → labelled `.L .ph` placeholder + `console.warn`; F2 missing `pour` → `.is-pourfb` gradient bar (§1.1) | PASS / PASS |
 | shoot — 24 shots, console clean, external requests none | PASS |
-| §307 hero: headline line 1 100 % visible, lower line behind the crest — DESK buried 43 %, PORT 28 % | PASS |
+| §307 hero: headline line 1 100 % visible **at every window size swept**, lower line behind the crest — DESK buried 28.9 %, PORT 17.2 %; fruit corners bleed off both bottom corners | PASS |
 | §308 grid: 3 columns DESK, 2 × 3 PORT | PASS (ink clusters 82–411 / 611–811 / 994–1261 DESK; 23–173 / 220–366 PORT) |
 | §309 bowl see-through + whisk swing + pour growth | PASS (bowl/bowlf/whisk alpha kept; P = 3 bowl op 1, P = 4.5→5 pour rect grows) |
 | §311 wordmark/CTA overlaps | PASS (state-7 rect matrix, both viewports) |
@@ -93,14 +93,27 @@ pipeline does not produce them) — left in place, harmless.
 
 ### B. Values eye-adjusted (spec line 20)
 
-5. **Hill line: spec 380 DESK / 338 PORT → 674 DESK / 610 PORT.**
-   Those numbers were tuned for the reference's dune photo; our
-   `dunes.png` has tall white peaks that swallowed the whole headline
-   at 380 (measured ≈ 1 % of glyphs visible). Empirical sweep (render
-   with/without dunes, count red glyph pixels) gives 674/610: line 1
-   100 % visible on both viewports, lower line 43 % (DESK) / 28 %
-   (PORT) buried — the reference behaviour "line 1 crisp, lower line
-   half-sunk". Overridable via `window.__JC_HILL`.
+5. **Hill: peak *ceiling* pinned at 265 DESK / 210 PORT (frame
+   units) — replacing the spec's 380/338 crest line and our earlier
+   crest-line 674/610.** Two rounds here. Round one: the spec's
+   numbers were tuned for the reference's dune photo; our `dunes.png`
+   has tall white peaks that swallowed the whole headline at 380
+   (≈ 1 % of glyphs visible), so an empirical sweep moved the crest
+   line to 674/610 (line 1 100 %, lower line 43 %/28 % buried).
+   Round two (user review): the headline's top line was still eaten on
+   non-1440×900 windows — pinning the *crest* lets the peak ceiling
+   ride up whenever `Hd` grows, and `Hd` must grow with the raw
+   viewport width (the dunes have to bleed edge to edge) and with a
+   short-viewport bottom term; reproduced at 1280×720 and 1600×900.
+   Pinning the ceiling instead makes line 1 **100 % visible at every
+   window size** (swept 1440×900, 1600×900, 1280×720, 390×844), with
+   dunes still 100 % covering left edge, right edge and bottom.
+   Line 2 burial drops 44.6 → **28.9 %** (DESK) and 25.1 → **17.2 %**
+   (PORT) — the user asked for less hill over the text. `Hd` stays
+   width-bound (`max(vw·DA, W·u·DA, vh − dTop)`), so the "must reach
+   both left and right" constraint holds by construction.
+   `window.__JC_HILL` now overrides the ceiling; `qa/sweep-ceiling.js`
+   is the measuring harness.
 6. **DESK middle cake width 320 → 252** (`CW = v([290,252,290],
    [120,140,120])`). Our `cake_m` photo aspect 1.484 is much taller
    than the reference's drawn cake: at 320 its top edge reached y296,
@@ -136,30 +149,44 @@ pipeline does not produce them) — left in place, harmless.
    decoration. `top_l` keeps its strongly-red rows (428 → 208 rows,
    aspect 0.893), `top_m` keeps rows ≥ 100 opaque px (391 → 178,
    aspect 0.603), `top_r` untouched (1.098).
+10. **Corner strawberries 300 → 255 DESK / 130 → 110 PORT** (`fw =
+    v(255,110)·u`, −15 %; user review: "looking too big"). The anchor
+    fractions are relative to `fw`, so the corner bleed survives the
+    shrink: measured at state 0 — DESK left edge x = −15, right edge
+    x → 1455 > 1440, bottom y → 969 > 900; same on PORT; §307's
+    "fruit corners bleed off both bottom corners" still holds.
+11. **Right strawberry un-mirrored at render time** (user review:
+    "the image needs to be inverted"). `fruit_r.webp` is already a
+    stored mirror of `fruit_l` (measured mean-abs-diff 58 mirrored vs
+    93 straight), and the renderer applied a *second* mirror
+    (`scale(−fs, fs)`) — the two cancelled, so both corners pointed
+    the same way on screen. The render mirror is dropped, so the right
+    corner now displays as the true mirror of the left (verified on
+    the render: mirrored texture diff 62.5 < same-direction 77.8).
 
 ### C. Behaviour / structure
 
-10. **No Lenis (spec §6/§313 mention the Lenis CDN).** The reference
+12. **No Lenis (spec §6/§313 mention the Lenis CDN).** The reference
     engine has no smoothing library: native scroll + the reference's
     own frame lerp (`Pd += (Pt−Pd)·0.14`) and custom settle (140 ms,
     12 % threshold, `ease = sin(t·π/2)`); nav clicks use plain smooth
     scroll. Result: **zero** external requests — a superset of §313's
     "everything else is local".
-11. **Load fade = the reference's `body.go` 1 s stage/nav fade** (with
+13. **Load fade = the reference's `body.go` 1 s stage/nav fade** (with
     the 2.5 s failsafe), not a per-element headline fade. The reveal
     call is wired as `.then(reveal, reveal)` plus a 4 s timer belt:
     without that, any rejection in the fonts/assets promise race (the
     original code had no `.catch`) would skip `body.go` and leave the
     stage at opacity 0 forever — reproduced by injecting a rejected
     `document.fonts.ready`. Typical reveal is ~2.1 s after navigation.
-12. **Reduced motion (§5):** content sections are visible immediately —
+14. **Reduced motion (§5):** content sections are visible immediately —
     the reveal is not armed under `prefers-reduced-motion`. The
     reference arms it unconditionally; the spec's explicit requirement
     wins.
-13. **QA-only hooks (no visual effect):** `__JC_GOTO` sets a `hold`
+15. **QA-only hooks (no visual effect):** `__JC_GOTO` sets a `hold`
     flag so fractional P holds still for screenshots; `window.__JC_HILL`
     overrides the hill line for tuning.
-14. **Placeholder hygiene:** `.ph` styles scoped to `.L .ph` (no
+16. **Placeholder hygiene:** `.ph` styles scoped to `.L .ph` (no
     collision with unrelated `.ph`); the portrait's placeholder caption
     removed because the real photo (`mascot-chef.jpg`) is present.
 

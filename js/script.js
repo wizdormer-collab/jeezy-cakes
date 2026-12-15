@@ -214,23 +214,27 @@
     DA = aspect('dunes');
     CREST = clamp(crest(), 0, 0.95);
 
-    /* hill line: spec says 380 DESK / 338 PORT, but those were tuned for
-       the reference's own dune photo. Our dunes.png has tall white peaks
-       that would swallow the whole headline at 380 (measured: 1% of the
-       glyphs visible). Eye-adjusted per spec line 20 so the behaviour
-       matches the reference: line 1 crisp above the hills, the lower
-       line half-sunk behind them. Measured in-browser: DESK 674 ->
-       line1 100% / line2 55% visible; PORT 610 -> 100% / 73%.
-       Overridable for QA tuning via window.__JC_HILL. */
+    /* hill: PEAK-CEILING line (frame units). The spec's 380/338 and our
+       earlier crest-line 674/610 pinned the crest position instead, but
+       Hd must grow with the raw viewport width (the dunes have to reach
+       the left and right edges) and with a short-viewport bottom term —
+       on wide/short windows that pulled the dunes' peak ceiling up into
+       the headline (reproduced at 1280x720 and 1600x900: line 1 eaten
+       by the tallest peaks). Pinning the ceiling keeps line 1 clear at
+       every window size; Hd stays width-bound so the dunes always bleed
+       edge to edge. __JC_HILL now overrides the ceiling (frame units).
+       Eye-adjusted per spec line 20 — measured in-browser:
+       DESK 265 -> line1 100 % / line2 ~29 % sunk; PORT 210 -> 100 % /
+       ~17 % sunk. */
     var hillQ = (window.__JC_HILL != null) ? window.__JC_HILL : null;
-    var hillPx = oy + (hillQ != null ? hillQ : v(674, 610)) * u,
-        Hd = Math.max(vw * DA, W * u * DA, (vh - hillPx) / (1 - CREST) + 2);
-    if (K) Hd = Math.max(Hd, (vh - hillPx) / (1 - CREST) * 1.04);
-    var dTop = hillPx - CREST * Hd;
+    var dTopPx = oy + (hillQ != null ? hillQ : v(265, 210)) * u,
+        Hd = Math.max(vw * DA, W * u * DA, vh - dTopPx + 2);
+    if (K) Hd = Math.max(Hd, (vh - dTopPx) * 1.04);
+    var dTop = dTopPx;
     GEO = { dw: Hd / DA, dh: Hd, dl: (vw - Hd / DA) / 2, dt: dTop };
     var down = BELOW - (dTop - oy) / u + 40;
     DN = [0, down, down, down, down, down, down, down];
-    var fw = v(300, 130) * u, fh = fw * LY.fl_l.a;
+    var fw = v(255, 110) * u, fh = fw * LY.fl_l.a;
     GEO.fw = fw; GEO.fh = fh; GEO.fy = vh - 0.86 * fh;
     GEO.fd = 0.86 * fh + 40 * u;
 
@@ -511,7 +515,7 @@
       ' translate(-50%,-50%) scale(' + fs + ')';
     LY.fl_r.el.style.transform = 'translate3d(' +
       (vw - 0.94 * GEO.fw + GEO.fw / 2) + 'px,' + cyy + 'px,0)' +
-      ' translate(-50%,-50%) scale(' + (-fs) + ',' + fs + ')';
+      ' translate(-50%,-50%) scale(' + fs + ',' + fs + ')';
     var fo = lerp(A.field, B.field, t), po = lerp(A.prod, B.prod, t);
     document.getElementById('bgField').style.opacity = fo;
     document.getElementById('bgProd').style.opacity = po;
