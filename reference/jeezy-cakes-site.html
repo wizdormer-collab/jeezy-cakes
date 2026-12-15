@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jeezy Cakes: Every bite is worth it (preview)</title>
+<meta name="claude:search" content="Preview of a scroll-driven story homepage for Jeezy Cakes. Eight fixed states move as you scroll: buttercream hills with a headline, six ingredients, a glass mixing bowl over the word BAKES, a whisk, the bowl pouring batter into a tin that becomes a tall pink cake, a gold crown topper, then three cakes on marble plinths with an Order now button. Followed by meet the baker, menu with WhatsApp quote links, flavours, custom orders, how ordering works, recent work and FAQs. Drawn stand-in art, burgundy, blush and red.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B3121D;--wine:#6B0A12;--blush:#FFE3DC;--cream:#FFF5E8;--gold:#D4A437;--ink:#4a0b11;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--cream);overscroll-behavior:none;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{margin:0;font-family:Quicksand,system-ui,sans-serif;color:var(--ink)}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;pointer-events:none;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity 1s cubic-bezier(0,0,.58,1)}
+body.go #stage,body.go #nav{opacity:1}
+.bg{position:absolute;inset:0}
+#bgSky{background:linear-gradient(180deg,#FFF5E8 0%,#FFE9DF 45%,#FFE3DC 100%)}
+#bgField{background:var(--red);opacity:0}#bgProd{background:var(--blush);opacity:0}
+.L,.D{position:absolute;left:0;top:0;will-change:transform,opacity}
+.L{width:400px;transform-origin:50% 50%}
+.L svg,.D svg{display:block;width:100%;height:100%;overflow:visible}
+.T{position:absolute;left:0;top:0;margin:0;white-space:nowrap;will-change:transform,opacity}
+#headline{font-family:Italiana,serif;color:var(--red);line-height:.86;letter-spacing:.01em;transform-origin:0 0}
+#headline span{display:block}
+#blends{font-family:Italiana,serif;color:var(--cream);line-height:1}
+#mark{font-family:Italiana,serif;color:var(--ink);line-height:1}
+#tag,#phone{font-weight:500;color:var(--ink);letter-spacing:.02em}
+#phone a{color:inherit;text-decoration:none}
+#btn a{display:inline-block;background:var(--cream);color:var(--red);border:2px solid var(--gold);border-radius:999px;padding:.55em 1.9em;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.lb{font-weight:600;letter-spacing:.06em;color:var(--ink)}
+#nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;opacity:0;transition:opacity 1s cubic-bezier(0,0,.58,1)}
+#nav ul{display:flex;list-style:none;margin:0;padding:0}
+#nav a{color:inherit;text-decoration:none;letter-spacing:.08em;min-height:28px;display:inline-flex;align-items:center;pointer-events:auto}
+#nav .brand{font-family:Italiana,serif;letter-spacing:.01em}
+#nav.p{flex-wrap:wrap;row-gap:4px}
+#nav.p .brand{flex:0 0 100%}#nav.p ul{width:100%;justify-content:space-between}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+#content{background:var(--cream);padding:clamp(3rem,9vw,5rem) 0;text-align:center}
+#content .w{max-width:40rem;margin:0 auto;padding:0 1.25rem}
+#content h2{font-family:Italiana,serif;font-weight:400;font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;margin:0 0 1rem}
+#content p{margin:0 0 1rem;opacity:.85}
+#content .ob{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:.85rem 1.8rem;border-radius:999px}
+#content small{display:block;margin-top:2rem;opacity:.6}
+
+html{scroll-padding-top:4.5rem}
+.w{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.sec{padding:clamp(3rem,9vw,5.5rem) 0;background:var(--wine);color:var(--cream)}
+.sec.cream{background:var(--cream);color:var(--ink)}.sec.blush{background:var(--blush);color:var(--ink)}
+.sec h2{font-family:Italiana,serif;font-weight:400;font-size:clamp(2.1rem,7vw,3.4rem);line-height:1.05;margin:0 0 .6rem}
+.sub{margin:0 0 2rem;max-width:36rem;opacity:.85}
+.eye{font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;color:var(--red);margin:0 0 .6rem}
+.sec:not(.cream):not(.blush) .eye{color:var(--gold)}
+.flag{display:inline-block;font-size:.78rem;background:rgba(212,164,55,.2);border:1px dashed var(--gold);border-radius:.6rem;padding:.2rem .6rem;margin:0 0 1.4rem}
+.baker{display:grid;gap:2rem;align-items:center}
+@media (min-width:48rem){.baker{grid-template-columns:1fr 1.2fr}}
+.portrait{position:relative;width:100%;max-width:22rem;margin:0 auto;aspect-ratio:1;border-radius:50% 50% 1.5rem 1.5rem;background:linear-gradient(160deg,var(--wine),var(--red));overflow:hidden}
+.portrait svg{position:absolute;inset:6% 6% 0}
+.portrait small{position:absolute;left:0;right:0;bottom:.7rem;text-align:center;color:var(--blush);font-size:.78rem}
+.lead{font-family:Italiana,serif;font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.2;margin:0 0 1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 0;padding:0;list-style:none}
+.chips li{background:var(--wine);color:var(--cream);border-radius:999px;padding:.35rem .9rem;font-size:.9rem}
+.chips.big li{font-size:1.1rem;padding:.55rem 1.3rem}
+.menu{background:rgba(40,2,6,.55);border:1px solid rgba(255,255,255,.12);border-radius:1.4rem;padding:.5rem}
+.acc{border-bottom:1px solid rgba(255,255,255,.12)}.acc:last-child{border-bottom:0}
+.acc>button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;padding:1rem .9rem;cursor:pointer;font-family:Italiana,serif;font-size:1.6rem;border-radius:1rem}
+.acc>button:focus-visible{outline:3px solid var(--gold)}
+.acc>button i{width:1.1rem;height:1.1rem;position:relative;flex:none}
+.acc>button i::before,.acc>button i::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--gold);transition:transform .3s ease}
+.acc>button i::after{transform:rotate(90deg)}.acc.open>button i::after{transform:rotate(0)}
+.pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}.acc.open .pn{grid-template-rows:1fr}
+.pn ul{overflow:hidden;list-style:none;margin:0;padding:0 .9rem}.pn li:last-child{padding-bottom:.9rem}
+.pn a{display:flex;justify-content:space-between;gap:1rem;padding:.7rem .8rem;border-radius:.8rem;text-decoration:none;color:inherit;background:rgba(255,255,255,.06);margin-bottom:.4rem;transition:background .2s}
+.pn a:hover{background:rgba(255,255,255,.14)}.pn a b{font-weight:600;color:var(--gold);white-space:nowrap}
+.ob{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:.9rem 1.9rem;border-radius:999px;border:2px solid var(--gold);transition:transform .2s}
+.ob:hover{transform:translateY(-2px)}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;counter-reset:h}
+.how li{counter-increment:h;display:flex;gap:1rem;align-items:flex-start;background:#fff;border-radius:1.1rem;padding:1rem 1.1rem}
+.how li::before{content:counter(h);flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--gold);color:var(--wine);display:grid;place-items:center;font-weight:600}
+.how b{display:block;font-size:1.1rem}.how span{opacity:.85}
+.gal{display:grid;gap:.8rem;grid-template-columns:repeat(2,1fr)}@media (min-width:48rem){.gal{grid-template-columns:repeat(3,1fr)}}
+.tile{position:relative;margin:0;aspect-ratio:1;border-radius:1.2rem;overflow:hidden;display:grid;place-items:center;transition:transform .35s ease}
+.tile:hover{transform:translateY(-4px) rotate(-1deg)}
+.tile svg{width:68%;height:68%;transition:transform .5s ease}.tile:hover svg{transform:scale(1.08)}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:.6rem .8rem;background:linear-gradient(transparent,rgba(74,11,17,.75));color:#fff;font-size:.9rem}
+.tile:nth-child(1){background:#FFD9E1}.tile:nth-child(2){background:#FFF0D6}.tile:nth-child(3){background:#F8BFCB}.tile:nth-child(4){background:#E9C9B5}.tile:nth-child(5){background:#FFE3DC}.tile:nth-child(6){background:#F6D9A8}
+details{background:#fff;border-radius:1rem;margin:0 0 .7rem}
+summary{cursor:pointer;list-style:none;padding:1rem 1.2rem;font-weight:600;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--red);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"\2212"}details p{margin:0;padding:0 1.2rem 1.1rem;opacity:.85}
+footer.ft{background:#32040a;color:var(--cream);padding:3.5rem 0 2.5rem;text-align:center}
+footer.ft .big{font-family:Italiana,serif;font-size:clamp(2.2rem,8vw,3.6rem);margin:0 0 .6rem}
+footer.ft p{margin:.5rem 0}.ft .ph{color:var(--cream);text-decoration:none;font-weight:500}.ft .ht{color:var(--gold)}.ft .fine{opacity:.6;font-size:.85rem}
+#nav.solid{background:rgba(255,245,232,.95);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 0 rgba(74,11,17,.12);padding-bottom:.4rem!important}
+.rvjs .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.rvjs .rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav id="nav"><a class="brand" href="#">Jeezy cakes</a><ul><li><a href="#menu">MENU</a></li><li><a href="#flavours">FLAVOURS</a></li><li><a href="#how">ORDER</a></li><li><a href="#contact">CONTACT</a></li></ul></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="gd1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD6DE"/><stop offset="1" stop-color="#F4A6B8"/></linearGradient>
+<linearGradient id="gd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1EE"/><stop offset="1" stop-color="#F8BFCB"/></linearGradient>
+</defs>
+<symbol id="s_dunes" viewBox="0 0 1600 900"><path d="M0 360C220 310 420 345 640 325S1060 297 1280 335S1500 345 1600 322V900H0Z" fill="url(#gd1)"/><path d="M0 520C260 430 520 500 800 470S1320 420 1600 500V900H0Z" fill="url(#gd2)"/><path d="M0 700C300 620 560 690 860 660S1360 620 1600 690V900H0Z" fill="#F8BFCB"/><g fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="10" stroke-linecap="round"><path d="M180 380q60-30 120 0M560 360q60-28 120 0M980 350q60-30 120 0M1340 372q60-28 120 0M260 560q70-34 140 0M760 520q70-30 140 0M1220 520q70-30 140 0M440 740q80-30 160 0M1000 710q80-30 160 0"/></g></symbol>
+<symbol id="s_fruit" viewBox="0 0 100 140"><path d="M22 70C8 92 28 128 46 132C64 128 80 96 68 70C52 58 32 60 22 70Z" fill="#D7263D"/><path d="M30 62l8-12 8 8 8-8 8 12z" fill="#3b7a3a"/><g fill="#FFD6A5"><circle cx="34" cy="86" r="1.8"/><circle cx="48" cy="96" r="1.8"/><circle cx="58" cy="82" r="1.8"/><circle cx="42" cy="108" r="1.8"/></g><path d="M78 56Q82 30 92 22" stroke="#3b6a2a" stroke-width="3" fill="none"/><circle cx="76" cy="66" r="13" fill="#B3121D"/><circle cx="72" cy="61" r="3.5" fill="#fff" opacity=".5"/><circle cx="14" cy="114" r="11" fill="#B3121D"/></symbol>
+<symbol id="s_flour" viewBox="0 0 100 80"><rect x="22" y="8" width="56" height="62" rx="6" fill="#FFF5E8"/><path d="M22 8L30-2H70L78 8Z" fill="#E8DCC8"/><rect x="22" y="30" width="56" height="18" fill="#B3121D"/><ellipse cx="50" cy="72" rx="42" ry="8" fill="#fff"/></symbol>
+<symbol id="s_egg" viewBox="0 0 100 76"><ellipse cx="34" cy="38" rx="22" ry="28" fill="#F3E2C4"/><ellipse cx="66" cy="42" rx="22" ry="28" fill="#E9CFA3"/><path d="M52 18l6 8-6 6 6 8" stroke="#B9976B" stroke-width="2" fill="none"/></symbol>
+<symbol id="s_butter" viewBox="0 0 100 62"><rect x="8" y="16" width="84" height="40" rx="5" fill="#F7DA7A"/><path d="M8 20Q8 12 16 12H84Q92 12 92 20V30H8Z" fill="#FBE9A6"/><rect x="8" y="34" width="46" height="22" rx="3" fill="#fff" opacity=".75"/></symbol>
+<symbol id="s_sugar" viewBox="0 0 100 85"><path d="M12 38H88Q86 80 50 82Q14 80 12 38Z" fill="#fff" stroke="#E8DCC8" stroke-width="2"/><ellipse cx="50" cy="38" rx="38" ry="9" fill="#fff" stroke="#E8DCC8" stroke-width="2"/><path d="M60 20Q70 6 84 14L78 34Z" fill="#D4A437"/></symbol>
+<symbol id="s_cocoa" viewBox="0 0 100 82"><path d="M6 72Q20 22 50 20Q80 22 94 72Z" fill="#5a2a1a"/><ellipse cx="50" cy="72" rx="46" ry="8" fill="#4a1f12"/><ellipse cx="28" cy="40" rx="9" ry="5" transform="rotate(-30 28 40)" fill="#8a4a2a"/><ellipse cx="74" cy="48" rx="9" ry="5" transform="rotate(25 74 48)" fill="#8a4a2a"/></symbol>
+<symbol id="s_vanilla" viewBox="0 0 100 62"><g fill="none" stroke="#3b2418" stroke-width="5" stroke-linecap="round"><path d="M6 44Q40 6 94 18"/><path d="M10 54Q48 22 92 34"/><path d="M14 30Q44 4 88 8"/></g></symbol>
+
+<symbol id="s_bowl" viewBox="0 0 100 74"><path d="M3 8H97Q96 56 50 70Q4 56 3 8Z" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.8)" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="50" cy="8" rx="47" ry="6" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.9)" stroke-width="1.6"/><ellipse cx="50" cy="71" rx="20" ry="3" fill="rgba(255,255,255,.35)"/><path d="M12 18Q14 44 30 56" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="s_bowlf" viewBox="0 0 100 74"><path d="M5 26Q50 34 95 26Q92 56 50 69Q8 56 5 26Z" fill="#F3D9A0"/><ellipse cx="50" cy="26" rx="45" ry="7" fill="#F8E7BE"/><path d="M28 26q11-4 22 0t22 0" stroke="#E3BE7A" stroke-width="2" fill="none"/><path d="M3 8H97Q96 56 50 70Q4 56 3 8Z" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.8)" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="50" cy="8" rx="47" ry="6" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.9)" stroke-width="1.6"/><path d="M12 18Q14 44 30 56" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="s_whisk" viewBox="0 0 40 100"><rect x="16" y="0" width="8" height="34" rx="4" fill="#9AA0AA"/><rect x="14" y="30" width="12" height="8" rx="3" fill="#C9CED6"/><g fill="none" stroke="#E6E9EF" stroke-width="2.2"><ellipse cx="20" cy="68" rx="17" ry="30"/><ellipse cx="20" cy="68" rx="10" ry="30"/><ellipse cx="20" cy="68" rx="3.5" ry="30"/></g></symbol>
+<symbol id="s_pour" viewBox="0 0 20 100"><path d="M4 0H16Q17 40 14 70Q13 90 10 100Q7 90 6 70Q3 40 4 0Z" fill="#F3D9A0"/><path d="M8 0Q8 50 9 92" stroke="#FBEBC8" stroke-width="2" fill="none"/></symbol>
+<symbol id="s_pan" viewBox="0 0 100 50"><ellipse cx="50" cy="14" rx="48" ry="12" fill="#B8B8C0"/><ellipse cx="50" cy="15" rx="42" ry="9" fill="#F3D9A0"/><ellipse cx="42" cy="14" rx="20" ry="3" fill="#F8E7BE"/><path d="M2 14Q4 44 50 46Q96 44 98 14Q90 24 50 26Q10 24 2 14Z" fill="#9A9AA6"/></symbol>
+<symbol id="s_cake_m" viewBox="0 0 100 105"><ellipse cx="50" cy="99" rx="46" ry="6" fill="#E3C063"/><rect x="14" y="62" width="72" height="34" rx="7" fill="#F4A6B8"/><rect x="22" y="38" width="56" height="26" rx="6" fill="#F8BFCB"/><rect x="30" y="16" width="40" height="24" rx="6" fill="#FBCCD6"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M14 66q4.5-8 9 0t9 0 9 0 9 0 9 0 9 0 9 0 9 0"/><path d="M22 42q4-7 8 0t8 0 8 0 8 0 8 0 8 0 8 0"/><path d="M30 20q4-7 8 0t8 0 8 0 8 0 8 0"/></g></symbol>
+<symbol id="s_cake_l" viewBox="0 0 100 90"><ellipse cx="50" cy="81" rx="44" ry="7" fill="#E8DCC8"/><rect x="10" y="34" width="80" height="44" rx="12" fill="#FFF5E8" stroke="#B3121D" stroke-width="2.5"/><ellipse cx="50" cy="34" rx="40" ry="11" fill="#fff" stroke="#B3121D" stroke-width="2.5"/><text x="50" y="62" text-anchor="middle" font-size="20" fill="#B3121D">♥ ♥ ♥</text></symbol>
+<symbol id="s_cake_r" viewBox="0 0 100 100"><ellipse cx="50" cy="94" rx="46" ry="6" fill="#E3C063"/><rect x="18" y="52" width="64" height="42" rx="6" fill="#5a2a1a"/><rect x="26" y="30" width="48" height="24" rx="6" fill="#7a3a24"/><g fill="none" stroke="#FFF5E8" stroke-width="4" stroke-linecap="round"><path d="M18 56q4-7 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0"/><path d="M26 34q4-7 8 0t8 0 8 0 8 0 8 0 8 0"/></g></symbol>
+<symbol id="s_top_m" viewBox="0 0 100 80"><path d="M10 70L16 20L36 44L50 8L64 44L84 20L90 70Z" fill="#D4A437" stroke="#B8892A" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="62" width="80" height="10" fill="#E3C063"/><circle cx="16" cy="18" r="5" fill="#E3C063"/><circle cx="50" cy="8" r="5" fill="#E3C063"/><circle cx="84" cy="18" r="5" fill="#E3C063"/></symbol>
+<symbol id="s_top_l" viewBox="0 0 100 110"><path d="M50 106V60" stroke="#D4A437" stroke-width="4"/><path d="M50 62C10 36 22 6 50 24C78 6 90 36 50 62Z" fill="#B3121D"/></symbol>
+<symbol id="s_top_r" viewBox="0 0 100 90"><path d="M30 64Q40 20 62 8M70 66Q66 26 62 8" stroke="#3b6a2a" stroke-width="3" fill="none"/><circle cx="30" cy="68" r="15" fill="#B3121D"/><circle cx="70" cy="70" r="15" fill="#B3121D"/><circle cx="25" cy="63" r="4" fill="#fff" opacity=".5"/><circle cx="65" cy="65" r="4" fill="#fff" opacity=".5"/></symbol>
+<symbol id="s_pl_t" viewBox="0 0 100 96"><rect x="4" y="14" width="92" height="82" rx="4" fill="#F6D9D2"/><ellipse cx="50" cy="14" rx="46" ry="9" fill="#FBE7E1"/><path d="M20 30L34 60L28 90M70 24L62 52L78 86" stroke="#E7BDB3" stroke-width="2" fill="none"/></symbol>
+<symbol id="s_pl_s" viewBox="0 0 100 52"><rect x="4" y="12" width="92" height="40" rx="4" fill="#F6D9D2"/><ellipse cx="50" cy="12" rx="46" ry="8" fill="#FBE7E1"/><path d="M24 22L36 38L30 50M72 20L64 36" stroke="#E7BDB3" stroke-width="2" fill="none"/></symbol>
+<symbol id="s_cup" viewBox="0 0 100 100"><path d="M27 58h46l-6 30H33z" fill="#6B0A12"/><ellipse cx="50" cy="52" rx="28" ry="12" fill="#F4A6B8"/><ellipse cx="50" cy="40" rx="19" ry="10" fill="#FFE3DC"/><circle cx="50" cy="27" r="6" fill="#B3121D"/></symbol>
+<symbol id="s_parf" viewBox="0 0 100 100"><polygon points="36,70 64,70 62,86 38,86" fill="#5a2a1a"/><polygon points="35,54 65,54 64,70 36,70" fill="#FFF5E8"/><polygon points="33,38 67,38 65,54 35,54" fill="#F8BFCB"/><circle cx="50" cy="34" r="10" fill="#fff"/><circle cx="50" cy="22" r="4.5" fill="#B3121D"/><path d="M31 36L36 88H64L69 36" fill="none" stroke="#D4A437" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div id="track">
+<div id="stage">
+  <div class="bg" id="bgSky"></div><div class="bg" id="bgField"></div><div class="bg" id="bgProd"></div>
+</div>
+</div>
+
+
+<section class="sec blush" id="baker"><div class="w"><div class="baker">
+  <div class="portrait rv"><svg viewBox="0 0 200 200" role="img" aria-label="Placeholder chef illustration"><path d="M60 70Q50 30 90 34Q100 12 120 30Q160 24 146 70Z" fill="#fff"/><rect x="62" y="64" width="84" height="16" rx="4" fill="#fff"/><ellipse cx="104" cy="108" rx="26" ry="32" fill="#D4A437"/><path d="M40 200Q44 146 104 140Q164 146 168 200Z" fill="#fff"/><circle cx="104" cy="160" r="4" fill="#B3121D"/><circle cx="104" cy="178" r="4" fill="#B3121D"/></svg><small>Her photo goes here</small></div>
+  <div class="rv"><p class="eye">Meet the baker</p>
+    <p class="lead">Hi, I’m [baker’s name], the hands behind Jeezy Cakes.</p>
+    <p>[Her story in her own words: how she started, how long she has baked, and why she loves it.]</p>
+    <ul class="chips"><li>Quotes on WhatsApp</li><li>[Her city / delivery area]</li></ul></div>
+</div></div></section>
+
+<section class="sec" id="menu"><div class="w">
+  <p class="eye rv">What we bake</p><h2 class="rv">Our menu</h2>
+  <p class="sub rv">Tap a category to see the sizes. Every order is quoted on WhatsApp.</p>
+  <div class="menu"><div class="acc rv"><button type="button" aria-expanded="false">Bento cakes<i></i></button><div class="pn"><ul><li><a data-q="Bento cakes: 4 inches" href="https://wa.me/2349136082194">4 inches<b>Get a quote</b></a></li><li><a data-q="Bento cakes: 6 inches" href="https://wa.me/2349136082194">6 inches<b>Get a quote</b></a></li></ul></div></div><div class="acc rv"><button type="button" aria-expanded="false">Birthday cakes<i></i></button><div class="pn"><ul><li><a data-q="Birthday cakes: Tall sized" href="https://wa.me/2349136082194">Tall sized<b>Get a quote</b></a></li><li><a data-q="Birthday cakes: Medium sized" href="https://wa.me/2349136082194">Medium sized<b>Get a quote</b></a></li></ul></div></div><div class="acc rv"><button type="button" aria-expanded="false">Foil cakes<i></i></button><div class="pn"><ul><li><a data-q="Foil cakes: Big sized" href="https://wa.me/2349136082194">Big sized<b>Get a quote</b></a></li><li><a data-q="Foil cakes: Medium sized" href="https://wa.me/2349136082194">Medium sized<b>Get a quote</b></a></li></ul></div></div><div class="acc rv"><button type="button" aria-expanded="false">Cake parfait<i></i></button><div class="pn"><ul><li><a data-q="Cake parfait: Cup parfait" href="https://wa.me/2349136082194">Cup parfait<b>Get a quote</b></a></li><li><a data-q="Cake parfait: 6 inches plate parfait" href="https://wa.me/2349136082194">6 inches plate parfait<b>Get a quote</b></a></li></ul></div></div><div class="acc rv"><button type="button" aria-expanded="false">Cupcakes<i></i></button><div class="pn"><ul><li><a data-q="Cupcakes: Box of 6" href="https://wa.me/2349136082194">Box of 6<b>Get a quote</b></a></li><li><a data-q="Cupcakes: Box of 12" href="https://wa.me/2349136082194">Box of 12<b>Get a quote</b></a></li></ul></div></div></div>
+</div></section>
+
+<section class="sec cream" id="flavours"><div class="w">
+  <p class="eye rv">Pick your flavour</p><h2 class="rv">Flavours</h2>
+  <p class="flag rv">Sample flavours: the baker confirms the real list</p>
+  <ul class="chips big rv"><li>Vanilla</li><li>Chocolate</li><li>Red velvet</li><li>[add her other flavours]</li></ul>
+</div></section>
+
+<section class="sec" id="custom"><div class="w">
+  <p class="eye rv">Made for your day</p><h2 class="rv">Custom orders</h2>
+  <p class="sub rv">Tell us your theme, colours and date and we’ll design it with you. Lead time for custom cakes is [X days].</p>
+  <a class="ob rv" data-q="a custom cake" href="https://wa.me/2349136082194">Start a custom order</a>
+</div></section>
+
+<section class="sec blush" id="how"><div class="w">
+  <p class="eye rv">Three easy steps</p><h2 class="rv">How ordering works</h2>
+  <ol class="how">
+    <li class="rv"><div><b>Choose your cake</b><span>Pick bento, birthday, foil, parfait or cupcakes from the menu.</span></div></li>
+    <li class="rv"><div><b>Message us on WhatsApp</b><span>Tell us the size, date and any design ideas.</span></div></li>
+    <li class="rv"><div><b>Get your quote and confirm</b><span>We send your quote and you confirm. [Deposit and payment details]</span></div></li>
+  </ol>
+</div></section>
+
+<section class="sec cream" id="work"><div class="w">
+  <p class="eye rv">Sweet moments</p><h2 class="rv">Recent work</h2>
+  <p class="flag rv">Placeholder art: her real cake photos go here</p>
+  <div class="gal">
+    <figure class="tile rv"><svg><use href="#s_cake_m"/></svg><figcaption>Birthday Queen</figcaption></figure>
+    <figure class="tile rv"><svg><use href="#s_cake_l"/></svg><figcaption>Happy birthday, my love!</figcaption></figure>
+    <figure class="tile rv"><svg><use href="#s_cup"/></svg><figcaption>Cupcakes</figcaption></figure>
+    <figure class="tile rv"><svg><use href="#s_cake_r"/></svg><figcaption>Chocolate drip</figcaption></figure>
+    <figure class="tile rv"><svg><use href="#s_parf"/></svg><figcaption>Cake parfait</figcaption></figure>
+    <figure class="tile rv"><svg><use href="#s_cake_m"/></svg><figcaption>Foil cake</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec blush" id="faq"><div class="w" style="max-width:44rem">
+  <p class="eye rv">Good to know</p><h2 class="rv">Questions people ask</h2>
+  <div class="rv">
+    <details><summary>How far ahead should I order?</summary><p>[Lead time to confirm with the baker]</p></details>
+    <details><summary>Do you deliver?</summary><p>[Delivery areas, fees and pickup option to confirm with the baker]</p></details>
+    <details><summary>Do you take deposits?</summary><p>[Deposit and payment policy to confirm with the baker]</p></details>
+  </div>
+</div></section>
+
+<footer class="ft" id="contact"><div class="w">
+  <p class="big">Let’s bake something sweet</p>
+  <p>Tap the button to chat with us on WhatsApp and we’ll get back to you with a quote.</p>
+  <a class="ob" data-q="a custom order" href="https://wa.me/2349136082194">Chat with us on WhatsApp</a>
+  <p><a class="ph" href="tel:+2349136082194">+234 913 6082 194</a></p>
+  <p class="ht">#every bite is worth it!</p>
+  <p class="fine">for your satisfaction, always...</p>
+  <p class="fine">Preview: drawn stand-ins replace the real photos. Items in [brackets] are for the baker to confirm.</p>
+</div></footer>
+
+
+<script>
+(function(){
+var NS="http://www.w3.org/2000/svg",stage=document.getElementById("stage"),track=document.getElementById("track"),nav=document.getElementById("nav");
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+function lerp(a,b,t){return a+(b-a)*t}
+var LY={};
+function vb(sym){return document.getElementById(sym).getAttribute("viewBox")}
+function asp(sym){var p=vb(sym).split(" ");return p[3]/p[2]}
+function L(id,sym,z,flip){var d=document.createElement("div");d.className="L";d.style.zIndex=z;d.style.height=400*asp(sym)+"px";d.innerHTML='<svg viewBox="'+vb(sym)+'"><use href="#'+sym+'"/></svg>';stage.appendChild(d);LY[id]={el:d,a:asp(sym),flip:!!flip}}
+function T(id,html,cls,z,c){var e=document.createElement("div");e.className="T "+cls;e.id=id;e.style.zIndex=z;e.innerHTML=html;stage.appendChild(e);LY[id]={el:e,txt:1,c:c}}
+
+/* layers, back to front */
+var dun=document.createElement("div");dun.className="D";dun.style.zIndex=4;dun.innerHTML='<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#s_dunes"/></svg>';stage.appendChild(dun);
+T("headline","<span>EVERY BITE</span><span>IS WORTH IT</span>","",3,0);
+T("blends","BAKES","",3,1);
+T("mark","Jeezy cakes","",3,1);
+T("tag","for your satisfaction, always...","",3,1);
+var ING=["cocoa","flour","sugar","butter","vanilla","egg"],SYM={cocoa:"s_cocoa",flour:"s_flour",sugar:"s_sugar",butter:"s_butter",vanilla:"s_vanilla",egg:"s_egg"},NAME={cocoa:"COCOA",flour:"FLOUR",sugar:"SUGAR",butter:"BUTTER",vanilla:"VANILLA",egg:"EGGS"};
+ING.forEach(function(id){L(id,SYM[id],5);T("lb_"+id,NAME[id],"lb",5,1)});
+L("pour","s_pour",6);L("bowl","s_bowl",7);L("bowlf","s_bowlf",7);L("whisk","s_whisk",8);L("pan","s_pan",10);
+L("plinth_l","s_pl_t",8);L("plinth_r","s_pl_t",8,1);
+L("cake_l","s_cake_l",9);L("cake_r","s_cake_r",9);L("top_l","s_top_l",9);L("top_r","s_top_r",9);
+L("plinth_m","s_pl_s",10);L("cake_m","s_cake_m",11);L("top_m","s_top_m",11);
+L("fl_l","s_fruit",12);L("fl_r","s_fruit",12,1);
+T("btn",'<a href="https://wa.me/2349136082194?text=Hello%20Jeezy%20Cakes%2C%20I%E2%80%99d%20like%20to%20place%20an%20order." target="_blank" rel="noopener">Order now</a>',"",13,1);
+T("phone",'<a href="tel:+2349136082194">+234 913 6082 194</a>',"",13,1);
+
+var W,H,u,ox,oy,K,spread,BELOW,ABOVE,vw,vh,stepPx,S,DN,GEO,WOB=0,CREST=.34,DA=.5625,trackTop=0,navB=0;
+function v(a,b){return K?b:a}
+function sx(x){return W/2+(x-W/2)*spread}
+
+function compute(){
+  vw=innerWidth;vh=innerHeight;K=vw/vh<.9?1:0;W=K?390:1440;H=K?844:900;
+  u=Math.min(vw/W,vh/H);ox=(vw-W*u)/2;oy=(vh-H*u)/2;
+  spread=K?clamp((vw/u)/390*.92,1,1.55):1;
+  BELOW=(vh-oy)/u;ABOVE=-oy/u;
+  var hillPx=oy+v(380,338)*u,Hd=Math.max(vw*DA,W*u*DA,(vh-hillPx)/(1-CREST)+2);
+  if(K)Hd=Math.max(Hd,(vh-hillPx)/(1-CREST)*1.04);
+  var dTop=hillPx-CREST*Hd;GEO={dw:Hd/DA,dh:Hd,dl:(vw-Hd/DA)/2,dt:dTop};
+  var down=BELOW-(dTop-oy)/u+40;DN=[0,down,down,down,down,down,down,down];
+  var fw=v(300,130)*u,fh=fw*LY.fl_l.a;GEO.fw=fw;GEO.fh=fh;GEO.fy=vh-.86*fh;GEO.fd=.86*fh+40*u;
+  S=[{},{},{},{},{},{},{},{}];
+  var shift4=v(-560,-330),shift5=v(-810,-610);
+  var D={
+    flour:{a:[[300,560,100,-8],[70,450,62,-8]],g:[[1,0],[1,0]],gw:[240,146],c:[[10,-55,165,0],[6,-34,100,0]],f:[[806,170,168,4],[240,196,94,4]]},
+    egg:{a:[[1035,520,92,6],[300,430,58,6]],g:[[2,1],[1,2]],gw:[236,142],c:[[0,25,140,4],[0,15,86,4]],f:[[790,270,148,10],[232,262,80,10]]},
+    cocoa:{a:[[585,628,96,-4],[180,520,62,-4]],g:[[0,0],[0,0]],gw:[230,138],c:[[-120,-20,150,-10],[-70,-12,92,-10]],f:[[636,178,160,-8],[150,200,88,-8]]},
+    sugar:{a:[[1215,612,104,10],[330,560,64,10]],g:[[2,0],[0,1]],gw:[228,136],c:[[125,-5,140,12],[74,-3,86,12]],f:[[716,350,132,6],[185,316,74,6]]},
+    butter:{a:[[860,575,104,-6],[120,610,66,-6]],g:[[0,1],[1,1]],gw:[240,146],c:[[-55,55,150,-14],[-34,34,92,-14]],f:[[660,262,152,-16],[160,258,84,-16]]},
+    vanilla:{a:[[430,720,78,0],[250,640,50,0]],g:[[1,1],[0,2]],gw:[180,110],c:[[75,58,108,8],[46,36,66,8]],f:[[724,424,96,0],[204,368,56,0]]}
+  };
+  var GX=[[292,720,1150],[105,285]],GY=[[355,712],[232,440,648]],GL=[[188,548],[140,348,556]],cx=v(720,195),cy=v(175,190);
+  var bowlW=v(520,300),bowlH=bowlW*LY.bowl.a,T3=v(400,380),T2=v(640,620),ic3=T3+bowlH*.45;
+  var IN={cocoa:[[-130,20,120,-10],[-70,12,70,-10]],flour:[[-10,-10,130,4],[-4,-8,76,4]],sugar:[[120,18,110,8],[70,10,64,8]],butter:[[-60,70,115,-12],[-36,42,68,-12]],vanilla:[[60,64,86,6],[36,38,50,6]],egg:[[0,40,108,10],[0,24,62,10]]};
+  ING.forEach(function(id){
+    var d=D[id],a=d.a[K],g=d.g[K],gx=GX[K][g[0]],gy=GY[K][g[1]],ly=GL[K][g[1]],c=d.c[K],f=d.f[K],i;
+    S[0][id]={x:a[0],y:a[1],w:a[2],r:a[3],o:1};
+    S[1][id]={x:gx,y:gy,w:d.gw[K],r:0,o:1};
+    S[2][id]={x:cx+c[0],y:cy+c[1],w:c[2],r:c[3],o:1};
+    var nn=IN[id][K];
+    S[3][id]={x:W/2+nn[0],y:ic3+nn[1],w:nn[2],r:nn[3],o:1};
+    S[4][id]={x:W/2+nn[0],y:ic3+nn[1],w:nn[2]*.6,r:nn[3],o:0,win:[.5,1]};
+    for(i=5;i<8;i++)S[i][id]={x:W/2+nn[0],y:ic3+nn[1],w:nn[2]*.6,r:nn[3],o:0};
+    S[0]["lb_"+id]={x:gx,y:ly+24,o:0};S[1]["lb_"+id]={x:gx,y:ly,o:1};
+    for(i=2;i<8;i++)S[i]["lb_"+id]={x:gx,y:ly-14,o:0};
+  });
+  /* headline */
+  var hx=v(92,22),hy=v(224,262);
+  for(var i=0;i<8;i++)S[i].headline={x:hx,y:hy+DN[i],o:.92};
+  /* bowl, whisk, pour, pan, BAKES */
+  var cy3=T3+bowlH/2,th=-55*Math.PI/180,lx=-bowlW/2,ly2=-bowlH/2;
+  var lipDX=lx*Math.cos(th)-ly2*Math.sin(th),lipDY=lx*Math.sin(th)+ly2*Math.cos(th);
+  var lipY5=v(330,300),cx5=W/2-lipDX,cy5=lipY5-lipDY,B0=BELOW+60+bowlH/2,bY=[B0,B0,T2+bowlH/2,cy3,cy3];
+  for(i=0;i<8;i++){
+    var st=i<5?{x:W/2,y:bY[i],w:bowlW,r:0}:i==5?{x:cx5,y:cy5,w:bowlW,r:-55}:{x:cx5+v(520,260),y:cy5-v(520,420),w:bowlW,r:-70};
+    var b1={x:st.x,y:st.y,w:st.w,r:st.r,o:[1,1,1,1,0,0,0,0][i]},b2={x:st.x,y:st.y,w:st.w,r:st.r,o:[0,0,0,0,1,1,0,0][i]};
+    if(i==4){b1.win=[.5,1];b2.win=[.5,1]}if(i==6){b1.win=[0,.6];b2.win=[0,.6]}
+    S[i].bowl=b1;S[i].bowlf=b2;
+  }
+  var whW=v(110,64),whH=whW*LY.whisk.a,whUp=ABOVE-whH,whY4=cy3+.15*bowlH-whH/2,wy=[whUp,whUp,whUp,whUp,whY4,whUp,whUp,whUp];
+  WOB=v(26,14);
+  for(i=0;i<8;i++)S[i].whisk={x:W/2,y:wy[i],w:whW,r:0,o:1};
+  S[4].whisk.win=[0,.45];S[5].whisk.win=[0,.4];
+  var fs=v(252,84),yb=Math.max(v(1080,960),BELOW+fs*.7),b3=250,bUp=b3-v(420,300);
+  var by=[yb,yb,yb,b3,b3,bUp,bUp,bUp],bo=[0,0,1,1,1,0,0,0];
+  for(i=0;i<8;i++)S[i].blends={x:W/2,y:by[i],o:bo[i]};
+  var panW=v(380,230),panH=panW*LY.pan.a,panTop5=v(650,560);
+  var bw=v(600,330),bh=bw*LY.cake_m.a,bigTop=v(480,470);
+  for(i=0;i<5;i++)S[i].pan={x:W/2,y:BELOW+40+panH/2,w:panW,r:0,o:1};
+  S[5].pan={x:W/2,y:panTop5+panH/2,w:panW,r:0,o:1,win:[.3,1]};
+  S[6].pan={x:W/2,y:bigTop+bh/2,w:bw,r:0,o:0,win:[.3,.7]};
+  S[7].pan={x:W/2,y:bigTop+bh/2,w:bw,r:0,o:0};
+  var sTop=lipY5+8,sBot=panTop5+.12*panH,PL=sBot-sTop,pW=PL/LY.pour.a;
+  for(i=0;i<5;i++)S[i].pour={x:W/2,y:sTop,w:pW,r:0,o:0,sy:0};
+  S[5].pour={x:W/2,y:sTop+PL/2,w:pW,r:0,o:1,sy:1,win:[.55,.95]};
+  S[6].pour={x:W/2,y:sTop+PL/2,w:pW,r:0,o:0,sy:1,win:[0,.25]};
+  S[7].pour={x:W/2,y:sTop+PL/2,w:pW,r:0,o:0,sy:1};
+  /* products */
+  var X=v([375,720,1065],[76,195,314]),PT=v([600,765,600],[620,712,620]),PW=v([340,420,340],[148,184,148]),CW=v([290,320,290],[120,140,120]);
+  var INS={l:.26,m:.15,r:.3},rise=v(420,300)+Math.max(0,BELOW-H),maxCW=Math.max.apply(null,CW);
+  var gone=BELOW-Math.min.apply(null,PT)+maxCW*(LY.cake_m.a+.34*LY.top_m.a)+60,K3=["l","m","r"];
+  for(var c=0;c<3;c++){
+    var k=K3[c],pa=LY["plinth_"+k].a,ca=LY["cake_"+k].a,ta=LY["top_"+k].a;
+    var py=PT[c]+PW[c]*pa/2,ch=CW[c]*ca,cyy=PT[c]+6-ch/2,tw=CW[c]*.34,tyy=PT[c]+6-ch+ch*(INS[k]+.03)-tw*ta/2;
+    var P={x:X[c],y:py,w:PW[c],r:0,o:1},C={x:X[c],y:cyy,w:CW[c],r:0,o:1},Tp={x:X[c],y:tyy,w:tw,r:0,o:1};
+    var sets=[["plinth_"+k,P],["cake_"+k,C],["top_"+k,Tp]];
+    sets.forEach(function(p){
+      var id=p[0],o=p[1];
+      if(c==1&&id!="plinth_m")return;
+      for(var i=0;i<6;i++)S[i][id]={x:o.x,y:o.y+gone,w:o.w,r:0,o:1};
+      S[6][id]={x:o.x,y:o.y+rise,w:o.w,r:0,o:1};S[7][id]=o;
+    });
+  }
+  var tw5=bw*.34,th5=tw5*LY.top_m.a;
+  for(i=0;i<5;i++)S[i].cake_m={x:W/2,y:BELOW+40+bh/2,w:bw,r:0,o:0};
+  S[5].cake_m={x:W/2,y:panTop5+panH/2,w:panW,r:0,o:0};
+  S[6].cake_m={x:W/2,y:bigTop+bh/2,w:bw,r:0,o:1,win:[.3,.7]};
+  var fm=D;
+  var ckm=CW[1],ckh=ckm*LY.cake_m.a;
+  S[7].cake_m={x:X[1],y:PT[1]+6-ckh/2,w:ckm,r:0,o:1};
+  for(i=0;i<6;i++)S[i].top_m={x:W/2,y:ABOVE-30-th5/2,w:tw5,r:0,o:1};
+  S[6].top_m={x:W/2,y:bigTop+(INS.m+.03)*bh-th5/2,w:tw5,r:0,o:1,win:[.55,1]};
+  var tw7=ckm*.34;S[7].top_m={x:X[1],y:PT[1]+6-ckh+ckh*(INS.m+.03)-tw7*LY.top_m.a/2,w:tw7,r:0,o:1};
+  /* wordmark + CTA */
+  var fsM=v(80,54),wmY=Math.max(v(166,215),(navB+6-oy)/u+fsM*.62),tagY=wmY+fsM*.62+v(10,6),btnY=tagY+v(58,50),phY=btnY+v(46,44);
+  for(i=0;i<8;i++){var on=i==7?1:0,e=i==7?0:18;
+    S[i].mark={x:W/2,y:wmY-e,o:on};S[i].tag={x:W/2,y:tagY-e,o:on};S[i].btn={x:W/2,y:btnY+e,o:on};S[i].phone={x:W/2,y:phY+e,o:on};
+    S[i].field=(i>=2&&i<=4)?1:0;S[i].prod=i>=5?1:0}
+}
+
+function sizes(){
+  var m=Math.min(vw/1440,vh/900),pad=K?Math.max(16,vw*.055):Math.max(16,78*vw/1440);
+  nav.className=K?"p":"";
+  nav.style.padding=(K?Math.max(14,22*u):Math.max(12,30*m))+"px "+pad+"px 0";
+  nav.querySelector(".brand").style.fontSize=(K?Math.max(18,22*u):Math.max(18,30*m))+"px";
+  var lf=K?Math.max(11,11*u):Math.max(11,14*m);
+  nav.querySelectorAll("li a").forEach(function(a){a.style.fontSize=lf+"px"});
+  nav.querySelector("ul").style.gap=(K?8:Math.max(14,40*m))+"px";
+  var f=function(id,px){LY[id].el.style.fontSize=px+"px"};
+  f("headline",v(128,46)*u);f("blends",v(252,84)*u);f("mark",v(80,54)*u);f("tag",v(22,13)*u);
+  f("btn",v(18,14)*u);f("phone",v(20,15)*u);
+  ING.forEach(function(id){f("lb_"+id,Math.max(11,v(22,14)*u))});
+  var h=LY.headline.el,hx=v(92,22),maxW=(W-hx-16)*u;
+  if(h.scrollWidth>maxW)h.style.fontSize=parseFloat(h.style.fontSize)*maxW/h.scrollWidth+"px";
+  dun.style.width=GEO.dw+"px";dun.style.height=GEO.dh+"px";
+  navB=nav.getBoundingClientRect().bottom;
+}
+
+function mix(a,b,t){return Math.round(lerp(a,b,t))}
+function render(P){
+  var i=Math.min(6,Math.floor(P)),t=P-i,A=S[i],B=S[i+1],id,l,a,b,x,y,o,px,py,tt,wr;
+  for(id in LY){
+    l=LY[id];a=A[id];b=B[id];if(!a||!b)continue;
+    tt=b.win?clamp((t-b.win[0])/(b.win[1]-b.win[0]),0,1):t;wr=0;
+    x=lerp(a.x,b.x,tt);y=lerp(a.y,b.y,tt);o=lerp(a.o,b.o,tt);
+    if(id==="whisk"&&i===3){var env=clamp((t-.45)/.15,0,1);env=env*env*(3-2*env);x+=Math.sin(t*31.4159)*env*WOB;wr=Math.cos(t*31.4159)*env*10}
+    px=ox+sx(x)*u;py=oy+y*u;
+    if(l.txt){l.el.style.transform="translate3d("+px+"px,"+py+"px,0)"+(l.c?" translate(-50%,-50%)":"");}
+    else{var w=lerp(a.w,b.w,tt),r=lerp(a.r,b.r,tt)+wr,sy=lerp(a.sy==null?1:a.sy,b.sy==null?1:b.sy,tt);l.el.style.transform="translate3d("+px+"px,"+py+"px,0) translate(-50%,-50%) rotate("+r+"deg) scale("+(w/400*u)+","+(w/400*u*sy)+")"+(l.flip?" scaleX(-1)":"")}
+    l.el.style.opacity=o;
+  }
+  var dn=lerp(DN[i],DN[i+1],t);
+  dun.style.transform="translate3d("+GEO.dl+"px,"+(GEO.dt+dn*u)+"px,0)";
+  var fd=dn>0?GEO.fd*Math.min(1,dn/DN[1]):0,fs=GEO.fw/400,cyy=GEO.fy+GEO.fh/2+fd;
+  LY.fl_l.el.style.transform="translate3d("+(-.06*GEO.fw+GEO.fw/2)+"px,"+cyy+"px,0) translate(-50%,-50%) scale("+fs+")";
+  LY.fl_r.el.style.transform="translate3d("+(vw-.94*GEO.fw+GEO.fw/2)+"px,"+cyy+"px,0) translate(-50%,-50%) scale("+(-fs)+","+fs+")";
+  var fo=lerp(A.field,B.field,t),po=lerp(A.prod,B.prod,t);
+  document.getElementById("bgField").style.opacity=fo;document.getElementById("bgProd").style.opacity=po;
+  nav.style.color="rgb("+mix(74,255,fo)+","+mix(11,245,fo)+","+mix(17,232,fo)+")";
+  var on=P>6.5?"auto":"none";LY.btn.el.style.pointerEvents=on;LY.phone.el.style.pointerEvents=on;
+}
+
+/* scroll plumbing */
+function layout(){
+  compute();sizes();compute();
+  stepPx=Math.max(320,innerHeight);
+  track.style.height=(7*stepPx+innerHeight)+"px";
+  trackTop=track.getBoundingClientRect().top+scrollY;
+}
+function getP(){return clamp((scrollY-trackTop)/stepPx,0,7)}
+var Pd=0,lastY=0,dir=1,lastAt=0,pend=false,touching=false,settle=null;
+function go(tg,dur){
+  var y1=trackTop+tg*stepPx;
+  if(reduce){scrollTo(0,y1);return}
+  settle={t0:performance.now(),y0:scrollY,y1:y1,d:dur*1000};
+}
+function ease(t){return Math.sin(t*Math.PI/2)}
+addEventListener("scroll",function(){
+  if(settle)return;var y=scrollY;if(y!==lastY){dir=y>lastY?1:-1;lastY=y}
+  lastAt=performance.now();pend=true;
+},{passive:true});
+["wheel","touchstart"].forEach(function(n){addEventListener(n,function(){settle=null;if(n=="touchstart")touching=true},{passive:true})});
+addEventListener("touchend",function(){touching=false;lastAt=performance.now()},{passive:true});
+addEventListener("keydown",function(e){
+  var P=getP(),k=e.key,tg=null;
+  if(scrollY>trackTop+7*stepPx-2||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(k=="ArrowDown"||k=="PageDown"||k==" "){tg=Math.min(7,Math.floor(P+.001)+1);if(tg==7&&P>=6.999)return}
+  else if(k=="ArrowUp"||k=="PageUp")tg=Math.max(0,Math.ceil(P-.001)-1);
+  else if(k=="Home")tg=0;else if(k=="End")tg=7;
+  if(tg===null)return;
+  e.preventDefault();go(tg,clamp(Math.abs(tg-P),.35,1.6));
+});
+function frame(now){
+  var Pt=getP();Pd=reduce?Pt:Pd+(Pt-Pd)*.14;if(Math.abs(Pt-Pd)<.0005)Pd=Pt;
+  render(Pd);
+  if(settle){
+    var k=(now-settle.t0)/settle.d;
+    if(k>=1){scrollTo(0,settle.y1);settle=null;pend=false;lastY=scrollY}
+    else scrollTo(0,settle.y0+(settle.y1-settle.y0)*ease(k));
+  }else if(pend&&!touching&&now-lastAt>140){
+    pend=false;var P=getP();
+    if(P>.001&&P<6.999){
+      var f=P-Math.floor(P),tg=dir>0?(f>.12?Math.ceil(P):Math.floor(P)):(f<.88?Math.floor(P):Math.ceil(P));
+      if(Math.abs(tg-P)>.002)go(tg,Math.max(.25,Math.abs(tg-P)));
+    }
+  }
+  requestAnimationFrame(frame);
+}
+var lastW=innerWidth;
+addEventListener("resize",function(){
+  if(innerWidth===lastW&&Math.abs(innerHeight-vh)<120)return;
+  var P=getP();lastW=innerWidth;layout();scrollTo(0,trackTop+P*stepPx);
+});
+history.scrollRestoration="manual";scrollTo(0,0);
+layout();render(0);requestAnimationFrame(frame);
+var go2=function(){layout();render(getP());document.body.classList.add("go")};
+Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,2500)})]).then(go2);
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll("[data-q]").forEach(function(a){
+    a.href="https://wa.me/2349136082194?text="+encodeURIComponent("Hello Jeezy Cakes, I\u2019d like a quote for: "+a.dataset.q+".");
+    a.target="_blank";a.rel="noopener";
+  });
+  document.querySelectorAll(".acc").forEach(function(d,i){
+    var b=d.querySelector("button");
+    function set(o){d.classList.toggle("open",o);b.setAttribute("aria-expanded",o)}
+    b.addEventListener("click",function(){set(!d.classList.contains("open"))});
+    if(i===0)set(true);
+  });
+  var nv=document.getElementById("nav"),tk=document.getElementById("track");
+  function bar(){nv.classList.toggle("solid",tk.getBoundingClientRect().bottom<=innerHeight+2)}
+  addEventListener("scroll",bar,{passive:true});bar();
+  if(!("IntersectionObserver" in window))return;
+  document.documentElement.classList.add("rvjs");
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

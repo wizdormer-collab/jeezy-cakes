@@ -1,0 +1,5 @@
+dist/
+vendor/
+qa/node_modules/
+qa/shots/
+*.log
