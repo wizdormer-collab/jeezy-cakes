@@ -29,7 +29,7 @@
     dunes: 0.464115, fruit_l: 1.912, fruit_r: 1.948,
     i_flour: 1.226, i_egg: 0.971, i_butter: 0.924, i_sugar: 1.273,
     i_cocoa: 0.540, i_vanilla: 0.431,
-    bowl: 0.732, bowlf: 0.762, whisk: 1.378, pour: 1.076, pan: 0.673,
+    bowl: 0.732, bowlf: 0.762, whisk: 1.378, pour: 5.070, pan: 0.673,
     cake_l: 0.980, cake_m: 1.484, cake_r: 1.026,
     top_l: 0.893, top_m: 0.603, top_r: 1.098,
     p_m: 0.739, p_l: 1.489, p_r: 1.489
@@ -302,7 +302,12 @@
         lx = -bowlW / 2, ly2 = -bowlH / 2;
     var lipDX = lx * Math.cos(th) - ly2 * Math.sin(th),
         lipDY = lx * Math.sin(th) + ly2 * Math.cos(th);
-    var lipY5 = v(330, 300), cx5 = W / 2 - lipDX, cy5 = lipY5 - lipDY,
+    /* bowl's real pour lip sits +53/+30.6 design px right of stage centre
+       (photo rim, not the bbox corner): shift the bowl left so the lip
+       lands just outside the stream's left edge — the stream then grows
+       out from behind the rim instead of floating free (REPORT item 12) */
+    var lipY5 = v(330, 300), cx5 = W / 2 - v(95, 62) - lipDX,
+        cy5 = lipY5 - lipDY,
         B0 = BELOW + 60 + bowlH / 2,
         bY = [B0, B0, T2 + bowlH / 2, cy3, cy3];
     for (i = 0; i < 8; i++) {

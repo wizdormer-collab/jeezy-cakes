@@ -52,9 +52,9 @@ fade to reach opacity 1) against the final build.
 | `css/styles.css` | reference stylesheet ported + font-face, `.L img`/`.D img`, scoped `.L .ph` placeholder, `.L.is-pourfb` pour bar, reduced-motion fallbacks |
 | `js/script.js` | reference engine ported (`compute()` 8 states/windows, windowed lerp, whisk wobble, settle), asset loader with FALLBACK aspects + placeholder + pour fallback, QA hooks (`__JC_OK/__JC_P/__JC_GOTO/__JC_HILL/__LY` …) |
 | `tools/prepare_assets.py` | asset pipeline: spec §1.1 white key → sheet split → bbox crop → pick trim → interior hole fill → `images/assets.json` (23 entries, `dunes.crest = 0.632732`) |
-| `images/*.webp` (23) + `images/assets.json` | generated stage cut-outs |
+| `images/*.webp` (23) + `images/assets.json` | generated stage cut-outs (`pour`/`pan` reworked — item 12) |
 | `fonts/italiana-400.woff2`, `fonts/quicksand-500.woff2`, `fonts/quicksand-600.woff2` | self-hosted (no CDN) |
-| `raw/*.png` (5), `reference/jeezy-cakes-site.html` | source inputs copied from the v2 package (`raw/funnel.png` is a v1 leftover the pipeline ignores — not in `SHEET_ROWS`) |
+| `raw/*.png` (7: 5 sheets + `gen-pour.png`/`gen-pan.png` solo overrides), `reference/jeezy-cakes-site.html` | source inputs copied from the v2 package (`raw/funnel.png` is a v1 leftover the pipeline ignores — not in `SHEET_ROWS`; the `gen-*` pair is produced by the rework in item 12) |
 | `qa/shoot-v2.js`, `qa/qa-suite-v2.js`, `qa/probe-v2.js`, `qa/sweep-hill.js` | QA: screenshots, 29-check suite, geometry probes, hill sweep |
 | `qa/shots/v2-*.png` (24) + `v2-console.log`, `v2-external.log` | evidence |
 
@@ -164,29 +164,72 @@ pipeline does not produce them) — left in place, harmless.
     corner now displays as the true mirror of the left (verified on
     the render: mirrored texture diff 62.5 < same-direction 77.8).
 
+12. **State-5 pour + tin reworked** (user review: the stream "reads as
+     honey/syrup", the tin "looks like a finished baked cake"). No
+     image generation was available (every image model on the provider
+     routes through the user's empty balance) and a commercial-use
+     stock search (Openverse + Wikimedia Commons) found no usable
+     candidates — wrong objects (mini-cube tray, square pan, kitchen
+     scene) or unkeyable backgrounds — so both assets were reworked
+     from the package's own kit sheet; no new external files, no
+     licence changes.
+     (a) **`pour`**: the old stream pinched then pooled (solid x-range
+     116–421 → 1–477 top-to-bottom) with 3 093 semi-transparent px
+     (the ghost rectangle above the tin) and a baked-in pool blob.
+     Re-cropped from the same photo's clean straight neck (rows
+     130–310, constant centre-x), resized to 80×360 with rounded top
+     corners and colour-shifted to the bowlf batter mean →
+     `raw/gen-pour.png`; the pipeline bbox-crops it to **71×360,
+     aspect 5.070** (reference `s_pour` viewBox 20×100 = 5.0).
+     Rendered mean RGB **(237,203,130)** vs bowlf (238,204,129);
+     centre-x drift ≤ 2 px; `FALL.pour` 1.076 → 5.070.
+     (b) **`pan`**: top surface was 57.6 % "brownish" at the rim
+     (toasted). Warm pixels colour-transferred to the bowlf batter
+     distribution (mean + std) then luminance-clamped to bowlf
+     p3–p97 → surface mean (238,204,129), brownish 31 648 → **25 022
+     px, vs bowlf's own 24 850** (raw batter is 22.1 % brownish too —
+     dark streaks are correct); silver ring/wall untouched (rim band
+     (173,167,169) → (174,168,168)); single 280 756 px component
+     survives the ≥1500 pick → `raw/gen-pan.png`.
+     (c) **Lip pin** (`cx5 = W/2 − v(95,62) − lipDX`): the spec's lip
+     formula pins the stream to the bowl image's bbox *corner* — on
+     the reference's drawn symbol that corner sits on the rim, but on
+     the photo it is empty space, so the stream floated ~100 px clear
+     of the bowl (measured rim screen x773 vs stream x687–754, 20 px
+     background gap plus the flat top cut fully exposed). The bowl is
+     shifted `v(95,62)` design px left so the real rim lands just
+     outside the stream's left edge and the ribbon grows out from
+     behind the pour lip (bowl z7 over pour z6), falling straight into
+     the tin's centre. Design constraint ≥ 86.8 DESK / ≥ 57.3 PORT
+     (rim offset + half stream width); margins 8.2 / 4.7 px.
+     Junction verified on the render: **0 background pixels** between
+     rim and stream on PORT; DESK has a 2×3 px sliver from the bowl
+     photo's own rim-gap transparency (invisible at 100 %). Shots
+     4.5/5/5.5 re-captured, QA **29/29**.
+
 ### C. Behaviour / structure
 
-12. **No Lenis (spec §6/§313 mention the Lenis CDN).** The reference
+17. **No Lenis (spec §6/§313 mention the Lenis CDN).** The reference
     engine has no smoothing library: native scroll + the reference's
     own frame lerp (`Pd += (Pt−Pd)·0.14`) and custom settle (140 ms,
     12 % threshold, `ease = sin(t·π/2)`); nav clicks use plain smooth
     scroll. Result: **zero** external requests — a superset of §313's
     "everything else is local".
-13. **Load fade = the reference's `body.go` 1 s stage/nav fade** (with
+18. **Load fade = the reference's `body.go` 1 s stage/nav fade** (with
     the 2.5 s failsafe), not a per-element headline fade. The reveal
     call is wired as `.then(reveal, reveal)` plus a 4 s timer belt:
     without that, any rejection in the fonts/assets promise race (the
     original code had no `.catch`) would skip `body.go` and leave the
     stage at opacity 0 forever — reproduced by injecting a rejected
     `document.fonts.ready`. Typical reveal is ~2.1 s after navigation.
-14. **Reduced motion (§5):** content sections are visible immediately —
+19. **Reduced motion (§5):** content sections are visible immediately —
     the reveal is not armed under `prefers-reduced-motion`. The
     reference arms it unconditionally; the spec's explicit requirement
     wins.
-15. **QA-only hooks (no visual effect):** `__JC_GOTO` sets a `hold`
+20. **QA-only hooks (no visual effect):** `__JC_GOTO` sets a `hold`
     flag so fractional P holds still for screenshots; `window.__JC_HILL`
     overrides the hill line for tuning.
-16. **Placeholder hygiene:** `.ph` styles scoped to `.L .ph` (no
+21. **Placeholder hygiene:** `.ph` styles scoped to `.L .ph` (no
     collision with unrelated `.ph`); the portrait's placeholder caption
     removed because the real photo (`mascot-chef.jpg`) is present.
 

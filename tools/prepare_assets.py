@@ -15,6 +15,9 @@ Sheet layouts (spec section 1):
   cakes: top row    -> cake_l, cake_m, cake_r
          middle row -> top_l, top_m, top_r
          bottom row -> p_m (short plinth), p_l (tall plinth); p_r = copy of p_l
+
+Solo overrides: raw/gen-pour.png / raw/gen-pan.png (generated art on
+white) replace the kit sheet's pour/pan cut-outs when present.
 """
 import json
 import os
@@ -38,7 +41,7 @@ FALLBACK = {
     "dunes": 0.464115, "fruit_l": 0.9, "fruit_r": 0.9,
     "i_flour": 1.0, "i_egg": 1.0, "i_butter": 0.7, "i_sugar": 1.0,
     "i_cocoa": 1.0, "i_vanilla": 0.5,
-    "bowl": 0.74, "bowlf": 0.74, "whisk": 2.2, "pour": 1.07, "pan": 0.5,
+    "bowl": 0.74, "bowlf": 0.74, "whisk": 2.2, "pour": 5.07, "pan": 0.5,
     "cake_l": 1.1, "cake_m": 1.15, "cake_r": 1.0,
     "top_l": 0.893, "top_m": 0.603, "top_r": 1.098,
     "p_m": 0.74, "p_l": 1.5, "p_r": 1.5,
@@ -337,6 +340,25 @@ def main():
                 assets[name] = save(name, rgb, alpha, box)
             for name in names[len(group):]:
                 assets[name] = placeholder(name)
+
+    # ---- solo overrides: generated replacements (raw/gen-<name>.png) ----
+    # If raw/gen-pour.png / raw/gen-pan.png exist (freshly generated art),
+    # they replace the sheet-derived cut-outs of the same name; the kit
+    # sheet stays the fallback when a gen file is absent.
+    for name, fn in (("pour", "gen-pour.png"), ("pan", "gen-pan.png")):
+        p = os.path.join(RAW, fn)
+        if not os.path.exists(p):
+            continue
+        rgb, alpha = key_white(Image.open(p))
+        lab, n = label(alpha)
+        ps = [q for q in pieces(alpha, lab, n) if q["area"] >= 1500]
+        if not ps:
+            warn("%s: no usable piece - keeping sheet cut-out" % fn)
+            continue
+        box = (min(q["x0"] for q in ps), min(q["y0"] for q in ps),
+               max(q["x1"] for q in ps), max(q["y1"] for q in ps))
+        assets[name] = save(name, rgb, alpha, box)
+        print("  %-10s from %s (overrides kit sheet)" % (name, fn))
 
     # ---- p_r = mirrored copy of p_l ------------------------------------
     if "p_l" in assets and not assets["p_l"].get("placeholder"):
