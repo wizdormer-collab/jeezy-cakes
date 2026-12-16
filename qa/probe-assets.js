@@ -25,7 +25,7 @@ const { chromium } = require('playwright-core');
   const report = await page.evaluate(() => {
     const names = ['dunes', 'fl_l', 'fl_r', 'i_cocoa', 'i_flour', 'i_sugar',
       'i_butter', 'i_vanilla', 'i_egg', 'drop', 'funnel', 'p_l', 'p_r', 'p_m',
-      'cake_l', 'cake_m', 'cake_r', 'top_l', 'top_m', 'top_r'];
+      'cake_l', 'cake_m', 'cake_r', 'top_l', 'top_r'];
     return names.map((n) => {
       const el = document.getElementById(n);
       if (!el) return n + ': NO-ELEMENT';

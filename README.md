@@ -4,7 +4,7 @@
 
 A single-page site for Jeezy Cakes (Nigerian cake business): a fixed
 **scroll-story stage** with 8 states (dunes hero → ingredient grid →
-gather → glass bowl over BAKES → whisk → pour/tin → topper → three-cake
+gather → glass bowl over BAKES → whisk → pour/tin → three-cake
 line-up), followed by the normal content sections (baker, menu, flavours,
 custom orders, ordering steps, gallery, testimonials, FAQ, contact).
 
@@ -43,7 +43,7 @@ from there the page scrolls normally into the content.
 
 States: **0** hero dunes · **1** ingredient grid · **2** gather ·
 **3** glass bowl over BAKES · **4** whisk / batter · **5** pour → cake
-tin · **6** topper drops on · **7** product line-up + wordmark +
+tin · **6** three-cake line-up rises · **7** product line-up + wordmark +
 WhatsApp CTA. State ids, windows and z-order follow the reference
 engine (`reference/jeezy-cakes-site.html`); the art is the v2 package's
 photographic cut-outs (see `CREDITS.md`).
@@ -66,11 +66,12 @@ while keeping the scroll-scrub.
 | `css/styles.css` | `@font-face`, tokens, nav, stage/layers, `.L .ph` placeholder style, `.is-pourfb` pour fallback, content sections, reveal motion, reduced-motion overrides |
 | `js/script.js` | Reference engine port: frame metrics, `compute()` (8 states + windows), asset loader (FALLBACK aspects, placeholder, pour fallback), renderer, rAF loop, settle/keys/resize, content wiring, QA hooks |
 | `fonts/` | Italiana 400 + Quicksand 500/600 (SIL OFL) |
-| `images/` | Stage cut-outs + content photos + `assets.json` |
-| `raw/` | The 5 source sheets (`dunes`, `fruit`, `ingr`, `kit`, `cakes`) + `ref-pour.png` (the owner-supplied state-5 reference photo) |
+| `images/` | Stage cut-outs + content photos + `assets.json` + the logo pair (`logo-mark.png` nav mark, `mark.webp` finale wordmark — REPORT item 14) |
+| `raw/` | The 5 source sheets (`dunes`, `fruit`, `ingr`, `kit`, `cakes`) + `ref-pour.png` (the owner-supplied state-5 reference photo) + `brand-flier.jpg` (the owner's brand flier the logo was cropped from) |
 | `reference/jeezy-cakes-site.html` | Tested reference implementation the engine was ported from |
 | `tools/prepare_assets.py` | Cuts `raw/` → transparent WebP cut-outs + `images/assets.json` |
 | `tools/split_ref.py` | Cuts `raw/ref-pour.png` at row 847 → `raw/gen-pour.png` + `raw/gen-pan.png` (the state-5 composite, REPORT item 13) |
+| `tools/crop_logo.py` | Crops `images/logo-mark.png` + `images/mark.webp` from `raw/brand-flier.jpg` (REPORT item 14) |
 | `qa/` | Playwright QA: `shoot-v2.js` (24 screenshots), `shoot-focus.js` (pour-round focus shots), `qa-suite-v2.js` (29 checks), probes |
 | `REPORT.md` | Spec §8 final report: every file changed, every adjusted value, screenshots |
 | `CREDITS.md` | Photo and font credits |
@@ -81,8 +82,12 @@ The page never hotlinks and never draws cakes/ingredients with CSS or
 SVG. Stage visuals come from `images/*.webp`, described by
 `images/assets.json` (width, height, aspect, dune crest). All 23 stage
 cut-outs are **real photographs** — 21 from the v2 package's `raw/`
-sheets, plus `pour`/`pan`, the two halves of the owner-supplied
-reference photo (`raw/ref-pour.png`).
+sheets (the two hero strawberry clusters are one crop shown twice, the
+right one mirrored so both corners match exactly — REPORT item 14),
+plus `pour`/`pan`, the two halves of the owner-supplied
+reference photo (`raw/ref-pour.png`). The logo pair
+(`logo-mark.png`, `mark.webp`) is cropped from the owner's brand flier
+(`raw/brand-flier.jpg`) and loaded directly, not via `assets.json`.
 If any file is ever missing, it renders as a labelled placeholder
 (`.L .ph`, the filename as its label) and `console.warn`s the missing
 filename — the page is never blank. A missing `pour` file falls back to
@@ -105,7 +110,8 @@ writes WebP + `assets.json`. Aspects are whatever the cut-outs measure
 (recorded in `assets.json`); the page scales each layer by width. To
 rebuild the state-5 composite first run `python3 tools/split_ref.py`
 (cuts `raw/ref-pour.png` at row 847 into the `gen-pour`/`gen-pan`
-overrides the pipeline picks up).
+overrides the pipeline picks up), and run `python3 tools/crop_logo.py`
+to refresh the nav/finale logo pair from `raw/brand-flier.jpg`.
 
 **Content photos** (menu, gallery, mascot) are plain `<img>` files in
 `images/` — see `CREDITS.md` for sources and how to swap them.

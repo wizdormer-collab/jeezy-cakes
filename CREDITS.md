@@ -22,6 +22,12 @@ client-supplied asset it carries no external licence — confirm ownership
 with the client before commercial deployment, like the brand photos
 below.
 
+The **logo pair** — `images/logo-mark.png` (the red monogram in the
+nav) and `images/mark.webp` (the "JEEZY cakes" script wordmark at
+state 7) — is cropped from the owner's brand flier, kept verbatim as
+`raw/brand-flier.jpg` (crop by `tools/crop_logo.py`, REPORT item 14).
+Also a client-supplied asset with no external licence.
+
 The **content photos** (gallery, mascot) were downloaded (never
 hotlinked) from free commercial-use sources and are unchanged from the
 v1 build. Only **CC0 / public domain / CC BY / Pixabay** photos are
@@ -48,7 +54,7 @@ rectangles (spec §1.1) only appear if a file is missing.
 | `dunes` (ridge tile 2) | whipped cream peaks (#thanksgiving) | Peter Alfred Hess | [flickr.com](https://www.flickr.com/photos/22799676@N03/8208480907) | CC BY |
 | `dunes` (ridge tile 3) | cream swirls (ice-cream flavours) | Happy Tummy | [flickr.com](https://www.flickr.com/photos/29198474@N05/3031381336) | CC BY |
 | `fruit_l` | Fresh strawberries white background | — | [rawpixel.com](https://www.rawpixel.com/image/6017767/photo-image-background-public-domain-plant) | CC0 1.0 |
-| `fruit_r` | Free raspberries photo | — | [rawpixel.com](https://www.rawpixel.com/image/5925897/photo-image-public-domain-fruits-red) | CC0 |
+| `fruit_r` | mirror of `fruit_l` (both hero clusters identical — REPORT item 14; was a separate raspberries crop) | — | [rawpixel.com](https://www.rawpixel.com/image/6017767/photo-image-background-public-domain-plant) | CC0 1.0 |
 | `i_flour` | Flour powder bowl | — | [rawpixel.com](https://www.rawpixel.com/image/6025888/photo-image-public-domain-free) | CC0 |
 | `i_egg` | Chicken Egg Isolated On White Background | personalgraphic.official | [flickr.com](https://www.flickr.com/photos/198895458@N04/53097625440) | CC0 1.0 |
 | `i_butter` | butter | Joanna Bourne | [flickr.com](https://www.flickr.com/photos/66992990@N00/4819375090) | CC BY 2.0 |
@@ -59,7 +65,7 @@ rectangles (spec §1.1) only appear if a file is missing.
 | `cake_m` | Fondant Cake decorated with flowers | Alicia | [commons.wikimedia.org](https://commons.wikimedia.org/w/index.php?curid=68736182) | CC0 1.0 |
 | `cake_r` | Chocolate cupcake catering | — | [rawpixel.com](https://www.rawpixel.com/image/3303684/free-photo-image-dessert-cupcake-bake) | CC0 |
 | `top_l` | Pink roses cake topper | Mina Magiska Bakverk (My Magic Bake) | [flickr.com](https://www.flickr.com/photos/51226001@N03/15506124702) | CC BY 2.0 |
-| `top_m` | Happy birthday candles cake | — | [rawpixel.com](https://www.rawpixel.com/image/5803540/photo-image-background-public-domain-celebration) | CC0 1.0 |
+| `top_m` | Happy birthday candles cake — art still in the package but **no longer shown** (crown removed from the stage, REPORT item 14) | — | [rawpixel.com](https://www.rawpixel.com/image/5803540/photo-image-background-public-domain-celebration) | CC0 1.0 |
 | `top_r` | Pretty Pastel doily cupcake toppers | GlitterandFrills | [flickr.com](https://www.flickr.com/photos/33334577@N06/5434531020) | CC BY 2.0 |
 | `p_l` / `p_r` | Gift box (`p_r` is a mirror of `p_l`) | — | [rawpixel.com](https://www.rawpixel.com/image/3305305/free-photo-image-gift-box) | CC0 |
 | `p_m` | French macarons white gift box | — | [rawpixel.com](https://www.rawpixel.com/image/3284268/free-photo-image-macaron-box-dessert-gift) | CC0 |

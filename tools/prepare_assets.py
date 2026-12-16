@@ -299,18 +299,22 @@ def main():
         assets["dunes"] = placeholder("dunes")
         assets["dunes"]["crest"] = FALLBACK_CREST
 
-    # ---- fruit: left / right 45 % crops --------------------------------
+    # ---- fruit: both corners show the SAME cluster (REPORT item 14) -----
+    # The two hero strawberries must be identical in size: crop the left
+    # 45 % of raw/fruit.png once and mirror it for the right corner
+    # (same precedent as p_r). The old right-edge crop had a different
+    # aspect (1.948 vs 1.912), so the clusters rendered 1.9 % apart.
     p = os.path.join(RAW, "fruit.png")
     if os.path.exists(p):
         rgb, alpha = key_white(Image.open(p))
         W = rgb.shape[1]
-        for name, sl in (("fruit_l", (0, int(W * 0.45))),
-                         ("fruit_r", (int(W * 0.55), W))):
-            sub_a = alpha[:, sl[0]:sl[1]]
-            ys, xs = np.nonzero(sub_a > 0.03)
-            box = (sl[0] + xs.min(), ys.min(), sl[0] + xs.max() + 1,
-                   ys.max() + 1)
-            assets[name] = save(name, rgb, alpha, box)
+        sl = (0, int(W * 0.45))
+        sub_a = alpha[:, sl[0]:sl[1]]
+        ys, xs = np.nonzero(sub_a > 0.03)
+        box = (sl[0] + xs.min(), ys.min(), sl[0] + xs.max() + 1,
+               ys.max() + 1)
+        assets["fruit_l"] = save("fruit_l", rgb, alpha, box)
+        assets["fruit_r"] = save("fruit_r", rgb, alpha, box, flip=True)
     else:
         warn("raw/fruit.png missing - showing labelled placeholders")
         for name in ("fruit_l", "fruit_r"):

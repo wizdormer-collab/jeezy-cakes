@@ -26,13 +26,13 @@
   /* fallback aspects (mirror tools/prepare_assets.py) so the page
      still lays out before/without assets.json */
   var FALL = {
-    dunes: 0.464115, fruit_l: 1.912, fruit_r: 1.948,
+    dunes: 0.464115, fruit_l: 1.912, fruit_r: 1.912,
     i_flour: 1.226, i_egg: 0.971, i_butter: 0.924, i_sugar: 1.273,
     i_cocoa: 0.540, i_vanilla: 0.431,
     bowl: 0.732, bowlf: 0.762, whisk: 1.378, pour: 1.232, pan: 0.624,
     cake_l: 0.980, cake_m: 1.484, cake_r: 1.026,
-    top_l: 0.893, top_m: 0.603, top_r: 1.098,
-    p_m: 0.739, p_l: 1.489, p_r: 1.489
+    top_l: 0.893, top_r: 1.098,
+    p_m: 0.739, p_l: 1.489, p_r: 1.489, mark: 0.15294
   };
   var FALL_CREST = 0.6327;     /* measured crest of raw/dunes.png */
 
@@ -47,10 +47,9 @@
     whisk: ['#C9CED6', '#4a0b11'], pan: ['#B8B8C0', '#4a0b11'],
     cake_l: ['#F4A6B8', '#6B0A12'], cake_m: ['#F4A6B8', '#6B0A12'],
     cake_r: ['#7a3a24', '#FFF5E8'],
-    top_l: ['#D4A437', '#6B0A12'], top_m: ['#D4A437', '#6B0A12'],
-    top_r: ['#B3121D', '#FFF5E8'],
+    top_l: ['#D4A437', '#6B0A12'], top_r: ['#B3121D', '#FFF5E8'],
     p_m: ['#F6D9D2', '#6B0A12'], p_l: ['#F6D9D2', '#6B0A12'],
-    p_r: ['#F6D9D2', '#6B0A12']
+    p_r: ['#F6D9D2', '#6B0A12'], mark: ['#FFF5E8', '#B3121D']
   };
 
   /* layer id -> asset file name (spec 1.1 names) */
@@ -106,6 +105,11 @@
     var l = LY[id];
     if (!l) return;
     var name = aname(id), a = assets[name];
+    if (name === 'mark') {
+      /* brand wordmark cropped from the owner's flier (REPORT item 14) -
+         not a sheet cut-out, so it has no assets.json entry */
+      a = { url: 'images/mark.webp' };
+    }
     l.el.classList.remove('is-pourfb');
     l.el.innerHTML = '';
     if (a && !a.placeholder) {
@@ -160,7 +164,7 @@
 
   T('headline', '<span>EVERY BITE</span><span>IS WORTH IT</span>', '', 3, 0);
   T('blends', 'BAKES', '', 3, 1);
-  T('mark', 'Jeezy cakes', '', 3, 1);
+  L('mark', 3);
   T('tag', 'for your satisfaction, always...', '', 3, 1);
   var ING = ['cocoa', 'flour', 'sugar', 'butter', 'vanilla', 'egg'],
       NAME = { cocoa: 'COCOA', flour: 'FLOUR', sugar: 'SUGAR',
@@ -182,7 +186,6 @@
   L('top_r', 9);
   L('plinth_m', 10);
   L('cake_m', 11);
-  L('top_m', 11);
   L('fl_l', 12);
   L('fl_r', 12, 1);
   T('btn', '<a href="https://wa.me/2349136082194?text=Hello%20Jeezy%20Cakes%2C%20I%E2%80%99d%20like%20to%20place%20an%20order." target="_blank" rel="noopener">Order now</a>', '', 13, 1);
@@ -197,8 +200,9 @@
      rule is 5 % (no reference INS inset for real cut-outs) - but the
      real cake photos have a domed/swirled top edge that dips up to
      7.6 % of the cake height below the cut-out's top row right under
-     the topper's base, so 5 % left the crown and the cherries hovering
-     over sky (measured gaps: crown 9.6 px DESK, cherries 6.2 px).
+     the topper's base, so 5 % left the toppers hovering over sky
+     (measured gaps: crown 9.6 px DESK, cherries 6.2 px - the crown
+     itself was later removed entirely, REPORT item 14).
      Eye-adjusted per prompt line 20: 9 % grounds all three toppers at
      states 6/7 (min contact ~5 px) and still clears the phone by 37 px. */
   var TOP_INS = 0.09;
@@ -234,7 +238,7 @@
     GEO = { dw: Hd / DA, dh: Hd, dl: (vw - Hd / DA) / 2, dt: dTop };
     var down = BELOW - (dTop - oy) / u + 40;
     DN = [0, down, down, down, down, down, down, down];
-    var fw = v(255, 110) * u, fh = fw * LY.fl_l.a;
+    var fw = v(190, 84) * u, fh = fw * LY.fl_l.a;
     GEO.fw = fw; GEO.fh = fh; GEO.fy = vh - 0.86 * fh;
     GEO.fd = 0.86 * fh + 40 * u;
 
@@ -395,20 +399,19 @@
         /* spec table: 290/320/290 DESK. Our cake_m photo is much taller
            than the reference's drawn cake (aspect 1.484), so at width 320
            its top edge climbs to y296 and the CTA stack (button 260-306,
-           phone 317-342) lands ON the cake while the crown (anchored 5 %
-           into the cake) rides up into the wordmark - both forbidden by
-           spec lines 311/20. Eye-adjusted middle width 320 -> 252: cake
-           top drops to y397, phone clears the crown by ~37 px, button by
-           ~72 px. PORT (140) is untouched: its geometry already clears. */
+           phone 317-342) lands ON the cake - forbidden by spec lines
+           311/20. Eye-adjusted middle width 320 -> 252: cake top drops
+           to y397, button clears by ~72 px. PORT (140) is untouched: its
+           geometry already clears. (The crown that used to ride up into
+           the wordmark was removed entirely - REPORT item 14.) */
         CW = v([290, 252, 290], [120, 140, 120]);
     var rise = v(420, 300) + Math.max(0, BELOW - H),
         maxCW = Math.max.apply(null, CW),
-        gone = BELOW - Math.min.apply(null, PT) +
-               maxCW * (LY.cake_m.a + 0.34 * LY.top_m.a) + 60,
+        gone = BELOW - Math.min.apply(null, PT) + maxCW * LY.cake_m.a + 60,
         K3 = ['l', 'm', 'r'];
     for (var c = 0; c < 3; c++) {
       var k = K3[c], pa = LY['plinth_' + k].a, ca = LY['cake_' + k].a,
-          ta = LY['top_' + k].a;
+          ta = LY['top_' + k] ? LY['top_' + k].a : 0;
       var py = PT[c] + PW[c] * pa / 2, ch = CW[c] * ca,
           cyy = PT[c] + 6 - ch / 2, tw = CW[c] * 0.34,
           /* prompt override: plain rule, no reference INS inset (real
@@ -430,8 +433,7 @@
       });
     }
 
-    /* middle cake + crown morph */
-    var tw5 = bw * 0.34, th5 = tw5 * LY.top_m.a;
+    /* middle cake morph (crown removed - REPORT item 14) */
     for (i = 0; i < 5; i++) {
       S[i].cake_m = { x: W / 2, y: BELOW + 40 + bh / 2, w: bw, r: 0, o: 0 };
     }
@@ -440,24 +442,18 @@
                     win: [0.3, 0.7] };
     var ckm = CW[1], ckh = ckm * LY.cake_m.a;
     S[7].cake_m = { x: X[1], y: PT[1] + 6 - ckh / 2, w: ckm, r: 0, o: 1 };
-    for (i = 0; i < 6; i++) {
-      S[i].top_m = { x: W / 2, y: ABOVE - 30 - th5 / 2, w: tw5, r: 0, o: 1 };
-    }
-    S[6].top_m = { x: W / 2, y: bigTop + TOP_INS * bh - th5 / 2, w: tw5,
-                   r: 0, o: 1, win: [0.55, 1] };
-    var tw7 = ckm * 0.34;
-    S[7].top_m = { x: X[1],
-                   y: PT[1] + 6 - ckh + ckh * TOP_INS - tw7 * LY.top_m.a / 2,
-                   w: tw7, r: 0, o: 1 };
 
-    /* wordmark + CTA */
+    /* wordmark + CTA (wordmark is the flier logo image, item 14: the
+       old Italiana text measured 385x80 DESK / 260x54 PORT, so the
+       image rides the same widths via wmW) */
     var fsM = v(80, 54),
+        wmW = v(385, 260),
         wmY = Math.max(v(166, 215), (navB + 6 - oy) / u + fsM * 0.62),
         tagY = wmY + fsM * 0.62 + v(10, 6),
         btnY = tagY + v(58, 50), phY = btnY + v(46, 44);
     for (i = 0; i < 8; i++) {
       var on = i === 7 ? 1 : 0, e = i === 7 ? 0 : 18;
-      S[i].mark = { x: W / 2, y: wmY - e, o: on };
+      S[i].mark = { x: W / 2, y: wmY - e, w: wmW, r: 0, o: on };
       S[i].tag = { x: W / 2, y: tagY - e, o: on };
       S[i].btn = { x: W / 2, y: btnY + e, o: on };
       S[i].phone = { x: W / 2, y: phY + e, o: on };
@@ -482,7 +478,6 @@
     var f = function (id, px) { LY[id].el.style.fontSize = px + 'px'; };
     f('headline', v(128, 46) * u);
     f('blends', v(252, 84) * u);
-    f('mark', v(80, 54) * u);
     f('tag', v(22, 13) * u);
     f('btn', v(18, 14) * u);
     f('phone', v(20, 15) * u);

@@ -18,10 +18,10 @@ CSS-drawn food, no hotlinking, no placeholders on screen.
 | Check | Result |
 |---|---|
 | `qa/qa-suite-v2.js` — 29/29 (below) | PASS |
-| A1 all 30 `<img>` load (`naturalWidth > 0`) | PASS |
+| A1 all 31 `<img>` load (`naturalWidth > 0`) | PASS |
 | A2 console clean (no errors/warnings) · A3 zero external requests | PASS / PASS |
 | A4 Order-now → `wa.me/2349136082194` | PASS |
-| B1/B2 state 7: wordmark/tagline/CTA clear of nav, cakes, toppers, plinths, each other (DESK + PORT) | PASS (crown clears phone by 37 px) |
+| B1/B2 state 7: wordmark/tagline/CTA clear of nav, cakes, toppers, plinths, each other (DESK + PORT) | PASS (wordmark is now the flier logo image, 385×59 DESK / 260×40 PORT; B2 repurposed post-crown-removal: cake top clears phone by 55 px DESK — item 14) |
 | C1 no cake/topper/plinth on screen at P = 0…5, both viewports (§310) | PASS |
 | D1 no horizontal overflow @ 320×568, 390×844, 844×390, 768×1024, 1440×900, 1920×1080, 2560×1440 (§312) | PASS |
 | E1 reduced motion: stage + headline visible, content sections immediate, no errors | PASS |
@@ -53,9 +53,11 @@ fade to reach opacity 1) against the final build.
 | `js/script.js` | reference engine ported (`compute()` 8 states/windows, windowed lerp, whisk wobble, settle), asset loader with FALLBACK aspects + placeholder + pour fallback, QA hooks (`__JC_OK/__JC_P/__JC_GOTO/__JC_HILL/__LY` …) |
 | `tools/prepare_assets.py` | asset pipeline: spec §1.1 white key → sheet split → bbox crop → pick trim → interior hole fill → `images/assets.json` (23 entries, `dunes.crest = 0.632732`) |
 | `images/*.webp` (23) + `images/assets.json` | generated stage cut-outs (`pour`/`pan` now the two pieces of the owner-supplied reference photo — item 13) |
+| `images/logo-mark.png`, `images/mark.webp` | nav monogram + finale script wordmark, cropped from the owner's flier by `tools/crop_logo.py` (item 14) |
 | `fonts/italiana-400.woff2`, `fonts/quicksand-500.woff2`, `fonts/quicksand-600.woff2` | self-hosted (no CDN) |
-| `raw/*.png` (8: 5 sheets + `ref-pour.png` + the `gen-pour`/`gen-pan` cuts), `reference/jeezy-cakes-site.html` | source inputs (`raw/funnel.png` is a v1 leftover the pipeline ignores — not in `SHEET_ROWS`; `gen-*` are cut from `ref-pour.png` by `tools/split_ref.py` — item 13) |
+| `raw/*.png` (8: 5 sheets + `ref-pour.png` + the `gen-pour`/`gen-pan` cuts) + `raw/brand-flier.jpg`, `reference/jeezy-cakes-site.html` | source inputs (`raw/funnel.png` is a v1 leftover the pipeline ignores — not in `SHEET_ROWS`; `gen-*` are cut from `ref-pour.png` by `tools/split_ref.py` — item 13; `brand-flier.jpg` is the owner's flier the logo pair is cropped from — item 14) |
 | `tools/split_ref.py` | cuts the owner-supplied reference photo at row 847 into `raw/gen-pour.png` + `raw/gen-pan.png` (item 13) |
+| `tools/crop_logo.py` | crops `images/logo-mark.png` + `images/mark.webp` from `raw/brand-flier.jpg` (item 14) |
 | `qa/shoot-v2.js`, `qa/shoot-focus.js`, `qa/qa-suite-v2.js`, `qa/probe-v2.js`, `qa/sweep-hill.js` | QA: screenshots, focus shots for the pour rounds, 29-check suite, geometry probes, hill sweep |
 | `qa/shots/v2-*.png` (24) + `v2-console.log`, `v2-external.log` | evidence |
 
@@ -267,6 +269,41 @@ pipeline does not produce them) — left in place, harmless.
      Focus shots 4/4.5/5/5.5/6 + mid-crossfade 4.65 re-captured
      desk+port, seams checked numerically, QA **29/29**.
 
+14. **Crown removed, logo added, hero strawberries equalised**
+    *(user round: "take away the crown … the logo is missing …
+    strawberries smaller and same size").*
+    (a) **Crown gone.** The `top_m` layer (the jewelled gold crown that
+    dropped onto the middle cake) is removed entirely: `L('top_m')`,
+    all eight `S[i].top_m` state entries, the `0.34·LY.top_m.a` term in
+    `gone` and the FALL/PH entries are deleted; the `ta` accessor is
+    guarded (`LY['top_' + k] ? … : 0`). States 6/7 now show the plain
+    middle cake — the gold "Happy Birthday" script is *baked into the
+    `cake_m` photo itself* (5 336 gold px in its top 45 %) and was never
+    a layer, so it stays; the heart (`top_l`) and cherries (`top_r`)
+    are untouched. The art is archived, not deleted: `images/top_m.webp`
+    still ships (CREDITS row annotated "no longer shown"). QA: B2
+    repurposed from crown↔phone to **cake↔phone clearance = 55 px DESK**
+    (was 37 px with the crown); B1 and C1 drop `top_m` from their id
+    lists; `story-check.js`/`probe-assets.js` updated.
+    (b) **Logo.** Cropped from the owner's flier (`raw/brand-flier.jpg`,
+    now in the repo) by the new `tools/crop_logo.py`: `logo-mark.png`
+    39×54 (red monogram, luminance key + <15 px speck drop) and
+    `mark.webp` 510×78, h/w **0.15294** (the "JEEZY cakes" script).
+    Nav: `<img class="logo">` inside `.brand`, `height:1.15em`,
+    `gap:.32em` (measured gap 9.6 px — no collision with the "J").
+    Finale: `mark` converted text→image layer (`L('mark', 3)` +
+    `paint()` special-case, `FALL.mark`, `PH.mark`); states carry
+    `w = v(385, 260)` to reproduce the old Italiana text's measured box
+    (385×80 DESK / 260×54 PORT) — rendered rect now 385×59 / 260×40,
+    B1 passes both viewports. A1 rises 30 → **31 imgs**.
+    (c) **Strawberries.** `fruit_r` is regenerated as an exact mirror
+    of the `fruit_l` crop (same `save(..., flip=True)` precedent as
+    `p_r`), so both clusters are 397×759, aspect **1.911839** — the old
+    right-edge crop measured 1.948, i.e. the pair rendered 1.9 % apart.
+    Hero cluster width `v(255, 110)` → `v(190, 84)` (−25 %): measured
+    state-0 rects **190×363 = 190×363 DESK, 84×161 = 84×161 PORT**
+    (identical by construction, both bottom corners).
+
 ### C. Behaviour / structure
 
 17. **No Lenis (spec §6/§313 mention the Lenis CDN).** The reference
@@ -303,7 +340,9 @@ pipeline does not produce them) — left in place, harmless.
 - Crown grounding: strict background-colour count in the band under
   each crown base — P = 7: **0** px (the only background beside the
   cake is the photo silhouette curving away under the crown's natural
-  overhang); P = 6: 29/2652 (edge antialiasing).
+  overhang); P = 6: 29/2652 (edge antialiasing). *(The crown layer was
+  subsequently removed entirely — item 14; these numbers document the
+  pre-removal build.)*
 - Shot distinctness: changed pixels (sum-abs-diff > 24) per consecutive
   spec P-pair; every pair ≫ threshold on both viewports.
 - Missing-file and pour-fallback paths simulated by aborting

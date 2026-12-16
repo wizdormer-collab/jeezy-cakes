@@ -59,7 +59,7 @@ const VPS = [
       const r = (s) => { const el = document.querySelector(s);
         if (!el) return null; const b = el.getBoundingClientRect();
         return { s, x: b.x, y: b.y, r: b.right, b: b.bottom }; };
-      const boxes = ['#nav', '#mark', '#tag', '#cta', '#cake_m', '#top_m',
+      const boxes = ['#nav', '#mark', '#tag', '#cta', '#cake_m',
                      '#cake_l', '#top_l', '#cake_r', '#top_r',
                      '#p_l', '#p_r', '#p_m'].map(r).filter(Boolean);
       const hits = [];

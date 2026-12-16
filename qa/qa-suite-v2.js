@@ -19,7 +19,7 @@ async function gotoState(page, p) {
 async function layerRects(page) {
   return page.evaluate(() => {
     const ids = ['mark', 'tag', 'btn', 'phone', 'cake_l', 'cake_m', 'cake_r',
-      'top_l', 'top_m', 'top_r', 'plinth_l', 'plinth_m', 'plinth_r'];
+      'top_l', 'top_r', 'plinth_l', 'plinth_m', 'plinth_r'];
     const out = {};
     for (const id of ids) {
       const L = window.__LY[id];
@@ -91,7 +91,7 @@ const hit = (a, b) =>
 
   /* ---------- B. state 7 overlap matrix (spec line 311) ---------- */
   const TEXT = ['mark', 'tag', 'btn', 'phone'];
-  const PROD = ['cake_l', 'cake_m', 'cake_r', 'top_l', 'top_m', 'top_r',
+  const PROD = ['cake_l', 'cake_m', 'cake_r', 'top_l', 'top_r',
                 'plinth_l', 'plinth_m', 'plinth_r'];
 
   for (const vp of [{ n: 'DESK', w: 1440, h: 900 }, { n: 'PORT', w: 390, h: 844 }]) {
@@ -124,13 +124,13 @@ const hit = (a, b) =>
       [R[id].x, R[id].y, R[id].w, R[id].h, 'op' + R[id].op].join(',');
     console.log('      rects: mark=' + g('mark') + ' tag=' + g('tag') +
       ' btn=' + g('btn') + ' phone=' + g('phone'));
-    console.log('              cake_m=' + g('cake_m') + ' top_m=' + g('top_m') +
+    console.log('              cake_m=' + g('cake_m') +
       ' cake_l=' + g('cake_l') + ' top_l=' + g('top_l') +
       ' cake_r=' + g('cake_r') + ' top_r=' + g('top_r'));
-    /* crown clearance detail (DESK) */
-    if (vp.n === 'DESK' && R.top_m !== 'MISSING' && R.phone !== 'MISSING') {
-      const gap = R.top_m.y - (R.phone.y + R.phone.h);
-      check('B2 DESK crown top clears phone bottom by >10px', gap > 10, gap + 'px');
+    /* middle-cake clearance detail (DESK; crown removed - item 14) */
+    if (vp.n === 'DESK' && R.cake_m !== 'MISSING' && R.phone !== 'MISSING') {
+      const gap = R.cake_m.y - (R.phone.y + R.phone.h);
+      check('B2 DESK cake top clears phone bottom by >10px', gap > 10, gap + 'px');
     }
   }
 
