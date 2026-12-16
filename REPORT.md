@@ -32,7 +32,7 @@ CSS-drawn food, no hotlinking, no placeholders on screen.
 | §309 bowl see-through + whisk swing + pour growth | PASS (bowl/bowlf/whisk alpha kept; P = 3 bowl op 1; P = 4.5→5 the photo composite rises in — pour centre y 551 → 308 DESK, op 0.29 → 1, stream = the photo's own, seam exact) |
 | §311 wordmark/CTA overlaps | PASS (state-7 rect matrix, both viewports) |
 | §313 network: everything local | PASS (`v2-external.log` = none — see §C.3) |
-| Consecutive-shot distinctness (changed px per spec P-pair) | PASS (min 147 341 DESK / 49 077 PORT) |
+| Consecutive-shot distinctness (changed px per spec P-pair, per-channel Δ > 10) | PASS — every pair differs; quietest is P3 → 3.5, the whisk-wobble beat (3 070 DESK / 1 310 PORT, all inside the whisk box x667–771); next-smallest 148 493 / 49 453 at P3.5 → 4 |
 | `node --check js/script.js` | PASS |
 
 ## Screenshots (attached)
