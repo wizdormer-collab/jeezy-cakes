@@ -67,10 +67,11 @@ while keeping the scroll-scrub.
 | `js/script.js` | Reference engine port: frame metrics, `compute()` (8 states + windows), asset loader (FALLBACK aspects, placeholder, pour fallback), renderer, rAF loop, settle/keys/resize, content wiring, QA hooks |
 | `fonts/` | Italiana 400 + Quicksand 500/600 (SIL OFL) |
 | `images/` | Stage cut-outs + content photos + `assets.json` |
-| `raw/` | The 5 source sheets (`dunes`, `fruit`, `ingr`, `kit`, `cakes`) |
+| `raw/` | The 5 source sheets (`dunes`, `fruit`, `ingr`, `kit`, `cakes`) + `ref-pour.png` (the owner-supplied state-5 reference photo) |
 | `reference/jeezy-cakes-site.html` | Tested reference implementation the engine was ported from |
 | `tools/prepare_assets.py` | Cuts `raw/` → transparent WebP cut-outs + `images/assets.json` |
-| `qa/` | Playwright QA: `shoot-v2.js` (24 screenshots), `qa-suite-v2.js` (29 checks), probes |
+| `tools/split_ref.py` | Cuts `raw/ref-pour.png` at row 847 → `raw/gen-pour.png` + `raw/gen-pan.png` (the state-5 composite, REPORT item 13) |
+| `qa/` | Playwright QA: `shoot-v2.js` (24 screenshots), `shoot-focus.js` (pour-round focus shots), `qa-suite-v2.js` (29 checks), probes |
 | `REPORT.md` | Spec §8 final report: every file changed, every adjusted value, screenshots |
 | `CREDITS.md` | Photo and font credits |
 
@@ -79,7 +80,9 @@ while keeping the scroll-scrub.
 The page never hotlinks and never draws cakes/ingredients with CSS or
 SVG. Stage visuals come from `images/*.webp`, described by
 `images/assets.json` (width, height, aspect, dune crest). All 23 stage
-cut-outs are **real photographs** from the v2 package's `raw/` sheets.
+cut-outs are **real photographs** — 21 from the v2 package's `raw/`
+sheets, plus `pour`/`pan`, the two halves of the owner-supplied
+reference photo (`raw/ref-pour.png`).
 If any file is ever missing, it renders as a labelled placeholder
 (`.L .ph`, the filename as its label) and `console.warn`s the missing
 filename — the page is never blank. A missing `pour` file falls back to
@@ -96,10 +99,13 @@ python3 tools/prepare_assets.py
 The script applies the spec's white key (alpha from `m`, un-mix the
 white), splits each sheet into pieces, trims the picks off the heart and
 crown toppers, fills enclosed interior transparency on solid-food
-cut-outs (glass bowl, bowl-with-batter and whisk are exempt so the bowl
-stays see-through), measures the dune crest, and writes WebP +
-`assets.json`. Aspects are whatever the cut-outs measure (recorded in
-`assets.json`); the page scales each layer by width.
+cut-outs (glass bowl, bowl-with-batter, whisk and the `pour` piece are
+exempt so the glass stays see-through), measures the dune crest, and
+writes WebP + `assets.json`. Aspects are whatever the cut-outs measure
+(recorded in `assets.json`); the page scales each layer by width. To
+rebuild the state-5 composite first run `python3 tools/split_ref.py`
+(cuts `raw/ref-pour.png` at row 847 into the `gen-pour`/`gen-pan`
+overrides the pipeline picks up).
 
 **Content photos** (menu, gallery, mascot) are plain `<img>` files in
 `images/` — see `CREDITS.md` for sources and how to swap them.

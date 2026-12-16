@@ -41,7 +41,7 @@ FALLBACK = {
     "dunes": 0.464115, "fruit_l": 0.9, "fruit_r": 0.9,
     "i_flour": 1.0, "i_egg": 1.0, "i_butter": 0.7, "i_sugar": 1.0,
     "i_cocoa": 1.0, "i_vanilla": 0.5,
-    "bowl": 0.74, "bowlf": 0.74, "whisk": 2.2, "pour": 5.07, "pan": 0.5,
+    "bowl": 0.74, "bowlf": 0.74, "whisk": 2.2, "pour": 1.232, "pan": 0.624,
     "cake_l": 1.1, "cake_m": 1.15, "cake_r": 1.0,
     "top_l": 0.893, "top_m": 0.603, "top_r": 1.098,
     "p_m": 0.74, "p_l": 1.5, "p_r": 1.5,
@@ -183,9 +183,12 @@ def row_groups(pieces_, k):
 # border-connected transparency (the removed background, soft silhouette
 # edges) is untouched. Exempt: the pieces whose interior transparency IS
 # the drawing - the glass bowl (spec 309: see-through), the bowl with
-# batter (its empty glass above the batter line), and the balloon whisk
-# (its wire gaps).
-SEE_THROUGH = {"bowl", "bowlf", "whisk"}
+# batter (its empty glass above the batter line), the balloon whisk
+# (its wire gaps), and the pour composite (reference photo bowl+stream:
+# every enclosed hole of gen-pour.png is the bowl's glass, measured -
+# 42k px at src y14-315, only 296 px of glass-edge highlight below,
+# zero in the stream).
+SEE_THROUGH = {"bowl", "bowlf", "whisk", "pour"}
 
 
 def fill_holes(a8, name):

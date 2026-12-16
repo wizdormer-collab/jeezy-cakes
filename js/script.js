@@ -29,7 +29,7 @@
     dunes: 0.464115, fruit_l: 1.912, fruit_r: 1.948,
     i_flour: 1.226, i_egg: 0.971, i_butter: 0.924, i_sugar: 1.273,
     i_cocoa: 0.540, i_vanilla: 0.431,
-    bowl: 0.732, bowlf: 0.762, whisk: 1.378, pour: 5.070, pan: 0.673,
+    bowl: 0.732, bowlf: 0.762, whisk: 1.378, pour: 1.232, pan: 0.624,
     cake_l: 0.980, cake_m: 1.484, cake_r: 1.026,
     top_l: 0.893, top_m: 0.603, top_r: 1.098,
     p_m: 0.739, p_l: 1.489, p_r: 1.489
@@ -296,31 +296,52 @@
     var hx = v(92, 22), hy = v(224, 262), i;
     for (i = 0; i < 8; i++) S[i].headline = { x: hx, y: hy + DN[i], o: 0.92 };
 
+    /* reference composite (REPORT item 13): the user-supplied photo
+       "Pouring Batter into Cake Pan" split at row 847 into pour =
+       bowl+stream (676x833) and pan = tin (668x417). Both pieces are
+       placed by ONE source-anchored affine
+           design x = AX + srcX*S5,  design y = AY + srcY*S5
+       with seam row 847 landing exactly on panTop5 - so the cut tiles
+       pixel-exactly at every viewport and every scroll position (pour
+       and pan share the same rise/exit windows, so the seam holds
+       through 4->5 and 5->6 too). */
+    var S5 = v(0.70, 0.4438),            /* source px -> design px */
+        pW = 676 * S5,                   /* pour piece width = bowl width */
+        panW = 668 * S5, panH = panW * LY.pan.a,   /* = 417*S5 */
+        panTop5 = v(600, 560),
+        AX = W / 2 - 652 * S5,           /* source x 652 (tin centre) at
+                                             stage centre */
+        AY = panTop5 - 847 * S5,         /* source row 847 at panTop5 */
+        pourX = AX + 640 * S5, pourY = AY + 430.5 * S5,
+        bowlX = AX + 639.5 * S5, bowlY = AY + 308.5 * S5,
+        rise = BELOW + 40 - panTop5;     /* shared 4->5 rise: pour and
+                                            pan move in lockstep */
     /* bowl / bowlf (same position always), whisk, pour, pan, BAKES */
     var cy3 = T3 + bowlH / 2,
-        th = -55 * Math.PI / 180,
-        lx = -bowlW / 2, ly2 = -bowlH / 2;
-    var lipDX = lx * Math.cos(th) - ly2 * Math.sin(th),
-        lipDY = lx * Math.sin(th) + ly2 * Math.cos(th);
-    /* bowl's real pour lip sits +53/+30.6 design px right of stage centre
-       (photo rim, not the bbox corner): shift the bowl left so the lip
-       lands just outside the stream's left edge — the stream then grows
-       out from behind the rim instead of floating free (REPORT item 12) */
-    var lipY5 = v(330, 300), cx5 = W / 2 - v(95, 62) - lipDX,
-        cy5 = lipY5 - lipDY,
         B0 = BELOW + 60 + bowlH / 2,
         bY = [B0, B0, T2 + bowlH / 2, cy3, cy3];
+    /* bowlf only lives to crossfade into the photo bowl during 4->5
+       (o 0 from state 5 on): it tips +12 deg - measured with one mask
+       on both arts, the kit batter ellipse sits at -2.0 deg and the
+       photo bowl's at +10.0 deg (a test rotation of r=15.8 moved the
+       kit PCA by +16.2, so the engine's rotate sign matches the PCA
+       convention) - and shrinks to the photo bowl's width while the
+       composite rises with the tin on the shared window. Its win starts
+       with the composite's on desktop (gap 27.3*(1-tt') px, <=14px at
+       comp o=0.5) but later on mobile (v): the port pose starts 155px
+       below the kit bowl, so holding bowlf until tt=0.6 keeps the
+       mid-crossfade gap at -14px instead of -78px. Supersedes the
+       item-12 lip shift: the composite's stream starts at the photo's
+       own lip, connected by construction. */
     for (i = 0; i < 8; i++) {
       var st = i < 5 ? { x: W / 2, y: bY[i], w: bowlW, r: 0 }
-             : i === 5 ? { x: cx5, y: cy5, w: bowlW, r: -55 }
-             : { x: cx5 + v(520, 260), y: cy5 - v(520, 420),
-                 w: bowlW, r: -70 };
+             : { x: bowlX, y: bowlY, w: pW, r: 12 };
       var b1 = { x: st.x, y: st.y, w: st.w, r: st.r,
                  o: [1, 1, 1, 1, 0, 0, 0, 0][i] },
           b2 = { x: st.x, y: st.y, w: st.w, r: st.r,
-                 o: [0, 0, 0, 0, 1, 1, 0, 0][i] };
+                 o: [0, 0, 0, 0, 1, 0, 0, 0][i] };
       if (i === 4) { b1.win = [0.5, 1]; b2.win = [0.5, 1]; }
-      if (i === 6) { b1.win = [0, 0.6]; b2.win = [0, 0.6]; }
+      if (i === 5) { b1.win = [0.3, 1]; b2.win = [v(0.3, 0.6), 1]; }
       S[i].bowl = b1;
       S[i].bowlf = b2;
     }
@@ -341,28 +362,31 @@
         bo = [0, 0, 1, 1, 1, 0, 0, 0];
     for (i = 0; i < 8; i++) S[i].blends = { x: W / 2, y: by[i], o: bo[i] };
 
-    var panW = v(380, 230), panH = panW * LY.pan.a, panTop5 = v(650, 560);
     var bw = v(600, 330), bh = bw * LY.cake_m.a, bigTop = v(480, 470);
+    /* pour+pan exit together at 5->6: same delta + same window keeps
+       the seam closed while the whole scene sweeps up-right (the old
+       bowlf fly-out motion); cake_m then rises in place from the tin's
+       state-5 spot */
+    var dx6 = v(520, 260), dy6 = v(520, 420);
     for (i = 0; i < 5; i++) {
       S[i].pan = { x: W / 2, y: BELOW + 40 + panH / 2, w: panW, r: 0, o: 1 };
     }
     S[5].pan = { x: W / 2, y: panTop5 + panH / 2, w: panW, r: 0, o: 1,
                  win: [0.3, 1] };
-    S[6].pan = { x: W / 2, y: bigTop + bh / 2, w: bw, r: 0, o: 0,
-                 win: [0.3, 0.7] };
-    S[7].pan = { x: W / 2, y: bigTop + bh / 2, w: bw, r: 0, o: 0 };
+    S[6].pan = { x: W / 2 + dx6, y: panTop5 + panH / 2 - dy6, w: panW,
+                 r: 0, o: 0, win: [0, 0.6] };
+    S[7].pan = { x: W / 2 + dx6, y: panTop5 + panH / 2 - dy6, w: panW,
+                 r: 0, o: 0 };
 
-    /* pour: grows with sy, top edge pinned at the lip */
-    var sTop = lipY5 + 8, sBot = panTop5 + 0.12 * panH,
-        PL = sBot - sTop, pW = PL / LY.pour.a;
+    /* pour: bowl+stream piece of the composite - enters on the shared
+       rise window (seam exact at every t) and exits with pan */
     for (i = 0; i < 5; i++) {
-      S[i].pour = { x: W / 2, y: sTop, w: pW, r: 0, o: 0, sy: 0 };
+      S[i].pour = { x: pourX, y: pourY + rise, w: pW, r: 0, o: 0 };
     }
-    S[5].pour = { x: W / 2, y: sTop + PL / 2, w: pW, r: 0, o: 1, sy: 1,
-                  win: [0.55, 0.95] };
-    S[6].pour = { x: W / 2, y: sTop + PL / 2, w: pW, r: 0, o: 0, sy: 1,
-                  win: [0, 0.25] };
-    S[7].pour = { x: W / 2, y: sTop + PL / 2, w: pW, r: 0, o: 0, sy: 1 };
+    S[5].pour = { x: pourX, y: pourY, w: pW, r: 0, o: 1, win: [0.3, 1] };
+    S[6].pour = { x: pourX + dx6, y: pourY - dy6, w: pW, r: 0, o: 0,
+                  win: [0, 0.6] };
+    S[7].pour = { x: pourX + dx6, y: pourY - dy6, w: pW, r: 0, o: 0 };
 
     /* products */
     var X = v([375, 720, 1065], [76, 195, 314]),

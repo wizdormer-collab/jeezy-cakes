@@ -29,7 +29,7 @@ CSS-drawn food, no hotlinking, no placeholders on screen.
 | shoot — 24 shots, console clean, external requests none | PASS |
 | §307 hero: headline line 1 100 % visible **at every window size swept**, lower line behind the crest — DESK buried 28.9 %, PORT 17.2 %; fruit corners bleed off both bottom corners | PASS |
 | §308 grid: 3 columns DESK, 2 × 3 PORT | PASS (ink clusters 82–411 / 611–811 / 994–1261 DESK; 23–173 / 220–366 PORT) |
-| §309 bowl see-through + whisk swing + pour growth | PASS (bowl/bowlf/whisk alpha kept; P = 3 bowl op 1, P = 4.5→5 pour rect grows) |
+| §309 bowl see-through + whisk swing + pour growth | PASS (bowl/bowlf/whisk alpha kept; P = 3 bowl op 1; P = 4.5→5 the photo composite rises in — pour centre y 551 → 308 DESK, op 0.29 → 1, stream = the photo's own, seam exact) |
 | §311 wordmark/CTA overlaps | PASS (state-7 rect matrix, both viewports) |
 | §313 network: everything local | PASS (`v2-external.log` = none — see §C.3) |
 | Consecutive-shot distinctness (changed px per spec P-pair) | PASS (min 147 341 DESK / 49 077 PORT) |
@@ -52,10 +52,11 @@ fade to reach opacity 1) against the final build.
 | `css/styles.css` | reference stylesheet ported + font-face, `.L img`/`.D img`, scoped `.L .ph` placeholder, `.L.is-pourfb` pour bar, reduced-motion fallbacks |
 | `js/script.js` | reference engine ported (`compute()` 8 states/windows, windowed lerp, whisk wobble, settle), asset loader with FALLBACK aspects + placeholder + pour fallback, QA hooks (`__JC_OK/__JC_P/__JC_GOTO/__JC_HILL/__LY` …) |
 | `tools/prepare_assets.py` | asset pipeline: spec §1.1 white key → sheet split → bbox crop → pick trim → interior hole fill → `images/assets.json` (23 entries, `dunes.crest = 0.632732`) |
-| `images/*.webp` (23) + `images/assets.json` | generated stage cut-outs (`pour`/`pan` reworked — item 12) |
+| `images/*.webp` (23) + `images/assets.json` | generated stage cut-outs (`pour`/`pan` now the two pieces of the owner-supplied reference photo — item 13) |
 | `fonts/italiana-400.woff2`, `fonts/quicksand-500.woff2`, `fonts/quicksand-600.woff2` | self-hosted (no CDN) |
-| `raw/*.png` (7: 5 sheets + `gen-pour.png`/`gen-pan.png` solo overrides), `reference/jeezy-cakes-site.html` | source inputs copied from the v2 package (`raw/funnel.png` is a v1 leftover the pipeline ignores — not in `SHEET_ROWS`; the `gen-*` pair is produced by the rework in item 12) |
-| `qa/shoot-v2.js`, `qa/qa-suite-v2.js`, `qa/probe-v2.js`, `qa/sweep-hill.js` | QA: screenshots, 29-check suite, geometry probes, hill sweep |
+| `raw/*.png` (8: 5 sheets + `ref-pour.png` + the `gen-pour`/`gen-pan` cuts), `reference/jeezy-cakes-site.html` | source inputs (`raw/funnel.png` is a v1 leftover the pipeline ignores — not in `SHEET_ROWS`; `gen-*` are cut from `ref-pour.png` by `tools/split_ref.py` — item 13) |
+| `tools/split_ref.py` | cuts the owner-supplied reference photo at row 847 into `raw/gen-pour.png` + `raw/gen-pan.png` (item 13) |
+| `qa/shoot-v2.js`, `qa/shoot-focus.js`, `qa/qa-suite-v2.js`, `qa/probe-v2.js`, `qa/sweep-hill.js` | QA: screenshots, focus shots for the pour rounds, 29-check suite, geometry probes, hill sweep |
 | `qa/shots/v2-*.png` (24) + `v2-console.log`, `v2-external.log` | evidence |
 
 **Changed (from the v1 build)**
@@ -164,7 +165,9 @@ pipeline does not produce them) — left in place, harmless.
     corner now displays as the true mirror of the left (verified on
     the render: mirrored texture diff 62.5 < same-direction 77.8).
 
-12. **State-5 pour + tin reworked** (user review: the stream "reads as
+12. **State-5 pour + tin reworked** *(superseded by item 13 — the
+     kit-sheet art below was replaced by the owner's reference photo;
+     kept as the record of the round)* (user review: the stream "reads as
      honey/syrup", the tin "looks like a finished baked cake"). No
      image generation was available (every image model on the provider
      routes through the user's empty balance) and a commercial-use
@@ -206,6 +209,63 @@ pipeline does not produce them) — left in place, harmless.
      rim and stream on PORT; DESK has a 2×3 px sliver from the bowl
      photo's own rim-gap transparency (invisible at 100 %). Shots
      4.5/5/5.5 re-captured, QA **29/29**.
+
+13. **State-5 pour scene rebuilt as a two-piece composite of the
+     owner-supplied photo** (user review: supplied
+     `~/Downloads/Pouring Batter into Cake Pan.png` — one studio shot,
+     bowl + stream + tin on white — to be *the* pour scene; supersedes
+     item 12 (a)–(c), whose kit-sheet pour/pan and lip pin are no longer
+     on screen). Image generation was ruled out (billing blocked), so
+     every pixel derives from the supplied photo: copied verbatim to
+     `raw/ref-pour.png`, cut by `tools/split_ref.py` at the first rim
+     row beside the stream (**row 847** — row 846 carries stream only,
+     x637–697; tin runs to y1261, no shadow) into `raw/gen-pour.png`
+     (rows 0–846 → 676×833, aspect **1.232249**) and `raw/gen-pan.png`
+     (rows 847–1277 → 668×417, aspect **0.624251**) → `images/pour.webp`
+     / `images/pan.webp`; `FALL.pour` 5.070 → **1.232**, `FALL.pan`
+     0.673 → **0.624**. State 4 keeps the upright kit `bowlf` + whisk
+     (the reference bowl is in pour pose, so it only appears inside the
+     composite).
+     (a) **Fill rule:** `pour` joins `SEE_THROUGH` — its 42 000
+     enclosed fills all sit in the glass (src y14–315; only 296 px
+     below, at the glass edge y308–395/415–435; **0 in the stream**),
+     so filling it would opaque the bowl; `pan`'s 7 058 fills are
+     metal/batter highlights → still filled. Measured, not assumed.
+     (b) **Placement = one source-anchored affine** `screen = A + src·S`
+     for both pieces: `S5 = v(0.70, 0.4438)`, `AX = W/2 − 652·S5` (tin
+     centre on the stage centre), `AY = panTop5 − 847·S5` with
+     `panTop5 = v(600, 560)`. Content maps as
+     `W/2 + (src−652)·S·spread` horizontally and y is untransformed, so
+     **the cut tiles pixel-exactly at every viewport and scroll
+     position** — seam row 847 lands on the tin's top edge by
+     construction. DESK bowl 473 px (91 % of bowlf → tight crossfade),
+     tin 467.6×291.9; PORT bowl 300 = bowlf_m exactly, scene y190–745
+     inside the 844 viewport.
+     (c) **Choreography:** pour and pan enter on the *same* window
+     (`[0.3,1]`, shared `rise = BELOW+40−panTop5` = 340/324) and exit on
+     the same delta + window (`dx6/dy6 = v(520,260)/v(520,420)`,
+     `[0,0.6]`), so the seam stays locked through 4→5 and 5→6 (the old
+     pour `[0,0.25]` / pan `[0.3,0.7]` split, and the pan morph-to-cake
+     `w:bw`, are gone; `cake_m` rises from the tin's state-5 spot on
+     `[0.3,0.7]`). Measured rowdiff across the seam (rows ±1 of the
+     cut): P4.5 **3.3/1.7** DESK (y843) · **3.6/2.3** PORT (y791); P5
+     **1.2/3.5** (y600) · **3.0/5.5** (y560); P5.5 **0.6/0.6** (y250) ·
+     **0.0/0.6** (y210) — anti-aliasing noise, no gap, no doubled
+     content; stream colour continuous across the cut (DESK
+     (254,239,174) either side of y600).
+     (d) **bowlf handoff:** bowlf crossfades into the photo bowl *in
+     place* (o `[0,0,0,0,1,0,0,0]`, w → pW, win `[v(0.3, 0.6), 1]`,
+     r → **+12**). The tilt is measured with one mask on both arts:
+     kit batter **−2.0°**, photo bowl **+10.0°**, and a test rotation
+     `r=15.8` moved the kit PCA by **+16.2°** — the engine's rotate
+     sign matches the PCA convention, so +12 lands the kit batter on
+     the photo's. Tracking gap: DESK `27.3·(1−tt′)` px (≤14 px at comp
+     o=0.5); PORT starts 155 px off, bowlf held to tt=0.6 → **−14 px**
+     at o=0.5 instead of −78. The old lip pin (`cx5/lipDX/lipY5/…`) and
+     the bowl fly-out are deleted: the stream now starts at the photo's
+     own lip, connected by construction.
+     Focus shots 4/4.5/5/5.5/6 + mid-crossfade 4.65 re-captured
+     desk+port, seams checked numerically, QA **29/29**.
 
 ### C. Behaviour / structure
 

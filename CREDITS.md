@@ -13,6 +13,15 @@ fill) + `images/assets.json`. If those sheets were composed from the
 stock photos listed under *Stage sprites (v1 sourcing)* below, those
 attributions still apply.
 
+The state-5 **pour composite** (`images/pour.webp` = bowl + stream,
+`images/pan.webp` = tin) is the two halves of *Pouring Batter into Cake
+Pan*, a studio photograph **supplied by the site owner** and kept
+verbatim as `raw/ref-pour.png` (split by `tools/split_ref.py`,
+REPORT item 13). It replaces the kit-sheet pour/pan art; as a
+client-supplied asset it carries no external licence — confirm ownership
+with the client before commercial deployment, like the brand photos
+below.
+
 The **content photos** (gallery, mascot) were downloaded (never
 hotlinked) from free commercial-use sources and are unchanged from the
 v1 build. Only **CC0 / public domain / CC BY / Pixabay** photos are
