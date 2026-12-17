@@ -27,10 +27,10 @@ CSS-drawn food, no hotlinking, no placeholders on screen.
 | E1 reduced motion: stage + headline visible, content sections immediate, no errors | PASS |
 | F1 missing `i_flour` → labelled `.L .ph` placeholder + `console.warn`; F2 missing `pour` → `.is-pourfb` gradient bar (§1.1) | PASS / PASS |
 | shoot — 24 shots, console clean, external requests none | PASS |
-| `qa/qa-polish.js` — 28/28 (polish round, item 22) | PASS |
+| `qa/qa-polish.js` — 29/29 (polish round, item 22) | PASS |
 | A5 hero-load choreography · A5 under reduced motion | PASS (headline op 0.05 → 0.92, rise 51 px DESK / 53 px measured; reduce: op 0.92 and y final from frame one, Δ ≤ 1 px) |
 | A4 progress drip · B1 grain overlay | PASS / PASS (drip 0 / 720 / 1440 px at P = 0 / 3.5 / 7; grain A/B sky patch σ 4.00 with vs 0.43 without, mean 236.4 vs 242.9) |
-| B5 sticker badges · C1 sticky WhatsApp bar | PASS / PASS (stickers op 1 + rotated + in-viewport while stuck, op 0 over content; port bar 390×54 flush at the bottom, 432 px clear of the state-7 phone, desk `display:none`) |
+| B5 sticker badges · C1 sticky WhatsApp bar | PASS / PASS (stickers op 1 + rotated + in-viewport while stuck, op 0 over content; port bar 390×54 flush at the bottom, 432 px clear of the state-7 phone, skip/replay pills lifted 12 px clear of it, desk `display:none`) |
 | D1 confetti · D3 story rail · D4 skip/replay | PASS / PASS / PASS (26 scraps burst at P = 7 and clear below 6.2; 8 dots, active tracks P, click → P = 6.000 at scrollY 5400/5400; skip → #baker y 7200/7200, replay → y 0) |
 | D2 mouse parallax · A2 magnetic CTA · D5 ingredient bounce | PASS / PASS / PASS (headline Δ11.5 px vs cake_m Δ36.0 px left→right; CTA lean +8.0 px then back to 0.0; bounce max Δ15.9 px off settled (16 px envelope), idle drift 0.0 px) |
 | §307 hero: headline line 1 100 % visible **at every window size swept**, lower line behind the crest — DESK buried 28.9 %, PORT 17.2 %; fruit corners bleed off both bottom corners | PASS |
@@ -66,7 +66,7 @@ fade to reach opacity 1) against the final build.
 | `tools/split_ref.py` | cuts the owner-supplied reference photo at row 847 into `raw/gen-pour.png` + `raw/gen-pan.png` (item 13) |
 | `tools/crop_logo.py` | crops `images/logo-mark.png` + `images/mark.webp` from `raw/brand-flier.jpg` (item 14) |
 | `tools/make_grain.py` | bakes `images/grain.png`, the grain-overlay tile (seed 20261217 — reproducible, item 22) |
-| `qa/shoot-v2.js`, `qa/shoot-focus.js`, `qa/qa-suite-v2.js`, `qa/qa-polish.js`, `qa/probe-v2.js`, `qa/sweep-hill.js` | QA: screenshots, focus shots for the pour rounds, 29-check suite, 28-check polish suite (item 22), geometry probes, hill sweep |
+| `qa/shoot-v2.js`, `qa/shoot-focus.js`, `qa/qa-suite-v2.js`, `qa/qa-polish.js`, `qa/probe-v2.js`, `qa/sweep-hill.js` | QA: screenshots, focus shots for the pour rounds, 29-check suite, 29-check polish suite (item 22), geometry probes, hill sweep |
 | `qa/shots/v2-*.png` (24) + `v2-console.log`, `v2-external.log` | evidence |
 
 **Changed (from the v1 build)**
@@ -339,7 +339,7 @@ pipeline does not produce them) — left in place, harmless.
     removed because the real photo (`mascot-chef.jpg`) is present.
 22. **Polish round (user-selected upgrades at "Balanced" intensity):
     A2, A4, A5, B1, B5, C1 + all of D.** Plain HTML/CSS/JS, no
-    libraries, everything local — QA `qa/qa-polish.js` (28 checks).
+    libraries, everything local — QA `qa/qa-polish.js` (29 checks).
     (a) **A4 progress drip:** `#drip` fixed 3 px hairline, width
     written as `P/7·100 %` from the same rAF loop — measured
     **0 / 720 / 1440 px** at P = 0 / 3.5 / 7.
@@ -405,7 +405,14 @@ pipeline does not produce them) — left in place, harmless.
     state 7 (caught by P10b); and the QA wait for skip now polls for a
     *stable* scrollY because Chromium's smooth scroll kept running
     after the target was within 40 px and overwrote the next
-    `__JC_GOTO()` jump.
+    `__JC_GOTO()` jump. Two more portrait collisions found by rect
+    probes after the first bar build: the skip/replay pills sit at
+    `bottom:26px` — inside the bar's 54 px band, **−28 px overlap**
+    (fixed by a portrait `bottom:66px` override that had to be placed
+    *after* the base rule: same specificity, document order decides —
+    the first attempt sat in the earlier C1 media query and silently
+    lost, caught by the new P11d check), and the Lagos sticker ran
+    half-under the bar (fixed in the same pass as the nav wrap).
 
 ## Verification notes (numeric, not eyeballed)
 
@@ -431,7 +438,7 @@ pipeline does not produce them) — left in place, harmless.
   (16 px envelope) with 0.0 px idle drift, confetti 26/26/0, bar red-fraction 0.778
   (mean R−G 128) and 432 px phone clearance, sticker crops red 1480 /
   451 (DESK) and 294/294 (PORT, above the bar), rail gold dot 76 px —
-  via `qa/qa-polish.js` (28 checks) plus PIL scans of the fresh shots.
+  via `qa/qa-polish.js` (29 checks) plus PIL scans of the fresh shots.
 
 ## What follows the prompt verbatim
 

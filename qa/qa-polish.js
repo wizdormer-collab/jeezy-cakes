@@ -363,14 +363,25 @@ function patchStats(png, x, y, w, h) {
              bottomGap: Math.round(innerHeight - r.bottom),
              txt: el.textContent.trim(), href: el.href };
   });
-  const phoneGap = await (async () => {
+  const gaps = await (async () => {
     await gotoState(page, 7);
-    return page.evaluate(() => {
+    const g7 = await page.evaluate(() => {
       const ph = window.__LY.phone.el.getBoundingClientRect();
       const bar = document.getElementById('waBar').getBoundingClientRect();
-      return Math.round(bar.top - ph.bottom);
+      const rp = document.getElementById('replay').getBoundingClientRect();
+      return { phone: Math.round(bar.top - ph.bottom),
+               replay: Math.round(bar.top - rp.bottom) };
     });
+    await gotoState(page, 1);
+    await page.waitForTimeout(450);
+    const g1 = await page.evaluate(() => {
+      const bar = document.getElementById('waBar').getBoundingClientRect();
+      const sk = document.getElementById('skip').getBoundingClientRect();
+      return Math.round(bar.top - sk.bottom);
+    });
+    return { phone: g7.phone, replay: g7.replay, skip: g1 };
   })();
+  const phoneGap = gaps.phone;
   await page.close();
   const pageD = await newPage(browser);
   const barD = await pageD.evaluate(() => getComputedStyle(document.getElementById('waBar')).display);
@@ -381,6 +392,9 @@ function patchStats(png, x, y, w, h) {
     `disp=${barP.disp} x=${barP.x} w=${barP.w} h=${barP.h} gap=${barP.bottomGap} txt="${barP.txt}"`);
   check('P11b PORT P=7: bar clears the phone number by >40px', phoneGap > 40, phoneGap + 'px');
   check('P11c DESK: bar hidden', barD === 'none', 'display=' + barD);
+  check('P11d PORT: skip + replay pills lift clear of the bar (≥8px)',
+    gaps.skip >= 8 && gaps.replay >= 8,
+    `skipGap=${gaps.skip}px replayGap=${gaps.replay}px`);
 
   /* ---------- P12 A2 magnetic CTAs ---------- */
   page = await newPage(browser);

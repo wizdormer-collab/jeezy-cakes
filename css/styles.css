@@ -167,6 +167,10 @@ body.stuck #stkWa{transform:rotate(7deg) scale(1)}
   opacity:0;visibility:hidden;transform:translateY(10px);
   transition:opacity .3s ease,transform .3s ease,visibility .3s}
 #skip.on,#replay.on{opacity:1;visibility:visible;transform:none}
+/* portrait only: the sticky WhatsApp bar owns the bottom 54px, so the
+   pills lift clear of it (must come after the base rule above — same
+   specificity, so document order decides) */
+@media (max-aspect-ratio:9/10){ #skip,#replay{bottom:66px} }
 
 /* ---- D1 confetti (paper scraps, not food): spawned by script.js ---- */
 #cf{position:absolute;inset:0;z-index:14;pointer-events:none;overflow:hidden}
