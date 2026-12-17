@@ -66,13 +66,14 @@ while keeping the scroll-scrub.
 | `css/styles.css` | `@font-face`, tokens, nav, stage/layers, `.L .ph` placeholder style, `.is-pourfb` pour fallback, content sections, reveal motion, reduced-motion overrides |
 | `js/script.js` | Reference engine port: frame metrics, `compute()` (8 states + windows), asset loader (FALLBACK aspects, placeholder, pour fallback), renderer, rAF loop, settle/keys/resize, content wiring, QA hooks |
 | `fonts/` | Italiana 400 + Quicksand 500/600 (SIL OFL) |
-| `images/` | Stage cut-outs + content photos + `assets.json` + the logo pair (`logo-mark.png` nav mark, `mark.webp` finale wordmark — REPORT item 14) |
+| `images/` | Stage cut-outs + content photos + `assets.json` + the logo pair (`logo-mark.png` nav mark, `mark.webp` finale wordmark — REPORT item 14) + `grain.png` film-grain tile (item 22) |
 | `raw/` | The 5 source sheets (`dunes`, `fruit`, `ingr`, `kit`, `cakes`) + `ref-pour.png` (the owner-supplied state-5 reference photo) + `brand-flier.jpg` (the owner's brand flier the logo was cropped from) |
 | `reference/jeezy-cakes-site.html` | Tested reference implementation the engine was ported from |
 | `tools/prepare_assets.py` | Cuts `raw/` → transparent WebP cut-outs + `images/assets.json` |
 | `tools/split_ref.py` | Cuts `raw/ref-pour.png` at row 847 → `raw/gen-pour.png` + `raw/gen-pan.png` (the state-5 composite, REPORT item 13) |
 | `tools/crop_logo.py` | Crops `images/logo-mark.png` + `images/mark.webp` from `raw/brand-flier.jpg` (REPORT item 14) |
-| `qa/` | Playwright QA: `shoot-v2.js` (24 screenshots), `shoot-focus.js` (pour-round focus shots), `qa-suite-v2.js` (29 checks), probes |
+| `tools/make_grain.py` | Bakes `images/grain.png`, the 128px film-grain tile behind the `#grain` overlay (REPORT item 22) |
+| `qa/` | Playwright QA: `shoot-v2.js` (24 screenshots), `shoot-focus.js` (pour-round focus shots), `qa-suite-v2.js` (29 checks), `qa-polish.js` (28 polish-round checks, REPORT item 22), probes |
 | `REPORT.md` | Spec §8 final report: every file changed, every adjusted value, screenshots |
 | `CREDITS.md` | Photo and font credits |
 
@@ -135,7 +136,11 @@ node shoot-v2.js      # 24 screenshots: desk+port × P = 0…7 + 3.5/4.5/5.5
 node qa-suite-v2.js   # 29 checks: images, console, network, state-7
                       # overlaps, off-screen products, overflow across
                       # 7 sizes, reduced motion, placeholder + pour fb
+node qa-polish.js     # 28 checks: polish round (item 22) — drip,
+                      # grain A/B, entrance, stickers, sticky bar,
+                      # confetti, rail, skip/replay, magnetic, parallax,
+                      # bounce; runs alongside (not inside) the 29
 ```
 
-Latest run: **29/29 passed**, console clean, zero external requests,
-screenshots in `qa/shots/v2-*.png` (see `REPORT.md`).
+Latest run: **29/29 + 28/28 passed**, console clean, zero external
+requests, screenshots in `qa/shots/v2-*.png` (see `REPORT.md`).

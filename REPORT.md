@@ -27,6 +27,12 @@ CSS-drawn food, no hotlinking, no placeholders on screen.
 | E1 reduced motion: stage + headline visible, content sections immediate, no errors | PASS |
 | F1 missing `i_flour` → labelled `.L .ph` placeholder + `console.warn`; F2 missing `pour` → `.is-pourfb` gradient bar (§1.1) | PASS / PASS |
 | shoot — 24 shots, console clean, external requests none | PASS |
+| `qa/qa-polish.js` — 28/28 (polish round, item 22) | PASS |
+| A5 hero-load choreography · A5 under reduced motion | PASS (headline op 0.05 → 0.92, rise 51 px DESK / 53 px measured; reduce: op 0.92 and y final from frame one, Δ ≤ 1 px) |
+| A4 progress drip · B1 grain overlay | PASS / PASS (drip 0 / 720 / 1440 px at P = 0 / 3.5 / 7; grain A/B sky patch σ 4.00 with vs 0.43 without, mean 236.4 vs 242.9) |
+| B5 sticker badges · C1 sticky WhatsApp bar | PASS / PASS (stickers op 1 + rotated + in-viewport while stuck, op 0 over content; port bar 390×54 flush at the bottom, 432 px clear of the state-7 phone, desk `display:none`) |
+| D1 confetti · D3 story rail · D4 skip/replay | PASS / PASS / PASS (26 scraps burst at P = 7 and clear below 6.2; 8 dots, active tracks P, click → P = 6.000 at scrollY 5400/5400; skip → #baker y 7200/7200, replay → y 0) |
+| D2 mouse parallax · A2 magnetic CTA · D5 ingredient bounce | PASS / PASS / PASS (headline Δ11.5 px vs cake_m Δ36.0 px left→right; CTA lean +8.0 px then back to 0.0; bounce max Δ15.9 px off settled (16 px envelope), idle drift 0.0 px) |
 | §307 hero: headline line 1 100 % visible **at every window size swept**, lower line behind the crest — DESK buried 28.9 %, PORT 17.2 %; fruit corners bleed off both bottom corners | PASS |
 | §308 grid: 3 columns DESK, 2 × 3 PORT | PASS (ink clusters 82–411 / 611–811 / 994–1261 DESK; 23–173 / 220–366 PORT) |
 | §309 bowl see-through + whisk swing + pour growth | PASS (bowl/bowlf/whisk alpha kept; P = 3 bowl op 1; P = 4.5→5 the photo composite rises in — pour centre y 551 → 308 DESK, op 0.29 → 1, stream = the photo's own, seam exact) |
@@ -48,17 +54,19 @@ fade to reach opacity 1) against the final build.
 
 | File | What |
 |---|---|
-| `index.html` | page: story stage + reference content sections, local `@font-face`, QA hooks, no SVG symbols |
-| `css/styles.css` | reference stylesheet ported + font-face, `.L img`/`.D img`, scoped `.L .ph` placeholder, `.L.is-pourfb` pour bar, reduced-motion fallbacks |
-| `js/script.js` | reference engine ported (`compute()` 8 states/windows, windowed lerp, whisk wobble, settle), asset loader with FALLBACK aspects + placeholder + pour fallback, QA hooks (`__JC_OK/__JC_P/__JC_GOTO/__JC_HILL/__LY` …) |
+| `index.html` | page: story stage + reference content sections, local `@font-face`, QA hooks, no SVG symbols; polish chrome (drip, grain, stickers, sticky bar, rail, skip/replay, confetti host — item 22) |
+| `css/styles.css` | reference stylesheet ported + font-face, `.L img`/`.D img`, scoped `.L .ph` placeholder, `.L.is-pourfb` pour bar, reduced-motion fallbacks, polish block (item 22: drip/grain/stickers/bar/rail/skip/confetti/magnetic/choreography) |
+| `js/script.js` | reference engine ported (`compute()` 8 states/windows, windowed lerp, whisk wobble, settle), asset loader with FALLBACK aspects + placeholder + pour fallback, polish round (item 22: entrance, parallax, bounce, confetti, rail, skip/replay, drip, magnetic), QA hooks (`__JC_OK/__JC_P/__JC_GOTO/__JC_HILL/__LY/__JC_BOUNCE/__JC_ENT` …) |
 | `tools/prepare_assets.py` | asset pipeline: spec §1.1 white key → sheet split → bbox crop → pick trim → interior hole fill → `images/assets.json` (23 entries, `dunes.crest = 0.632732`) |
 | `images/*.webp` (23) + `images/assets.json` | generated stage cut-outs (`pour`/`pan` now the two pieces of the owner-supplied reference photo — item 13) |
 | `images/logo-mark.png`, `images/mark.webp` | nav monogram + finale script wordmark, cropped from the owner's flier by `tools/crop_logo.py` (item 14) |
+| `images/grain.png` | 128×128 deterministic film-grain tile (23 237 B) baked by `tools/make_grain.py` (item 22) |
 | `fonts/italiana-400.woff2`, `fonts/quicksand-500.woff2`, `fonts/quicksand-600.woff2` | self-hosted (no CDN) |
 | `raw/*.png` (8: 5 sheets + `ref-pour.png` + the `gen-pour`/`gen-pan` cuts) + `raw/brand-flier.jpg`, `reference/jeezy-cakes-site.html` | source inputs (`raw/funnel.png` is a v1 leftover the pipeline ignores — not in `SHEET_ROWS`; `gen-*` are cut from `ref-pour.png` by `tools/split_ref.py` — item 13; `brand-flier.jpg` is the owner's flier the logo pair is cropped from — item 14) |
 | `tools/split_ref.py` | cuts the owner-supplied reference photo at row 847 into `raw/gen-pour.png` + `raw/gen-pan.png` (item 13) |
 | `tools/crop_logo.py` | crops `images/logo-mark.png` + `images/mark.webp` from `raw/brand-flier.jpg` (item 14) |
-| `qa/shoot-v2.js`, `qa/shoot-focus.js`, `qa/qa-suite-v2.js`, `qa/probe-v2.js`, `qa/sweep-hill.js` | QA: screenshots, focus shots for the pour rounds, 29-check suite, geometry probes, hill sweep |
+| `tools/make_grain.py` | bakes `images/grain.png`, the grain-overlay tile (seed 20261217 — reproducible, item 22) |
+| `qa/shoot-v2.js`, `qa/shoot-focus.js`, `qa/qa-suite-v2.js`, `qa/qa-polish.js`, `qa/probe-v2.js`, `qa/sweep-hill.js` | QA: screenshots, focus shots for the pour rounds, 29-check suite, 28-check polish suite (item 22), geometry probes, hill sweep |
 | `qa/shots/v2-*.png` (24) + `v2-console.log`, `v2-external.log` | evidence |
 
 **Changed (from the v1 build)**
@@ -329,6 +337,75 @@ pipeline does not produce them) — left in place, harmless.
 21. **Placeholder hygiene:** `.ph` styles scoped to `.L .ph` (no
     collision with unrelated `.ph`); the portrait's placeholder caption
     removed because the real photo (`mascot-chef.jpg`) is present.
+22. **Polish round (user-selected upgrades at "Balanced" intensity):
+    A2, A4, A5, B1, B5, C1 + all of D.** Plain HTML/CSS/JS, no
+    libraries, everything local — QA `qa/qa-polish.js` (28 checks).
+    (a) **A4 progress drip:** `#drip` fixed 3 px hairline, width
+    written as `P/7·100 %` from the same rAF loop — measured
+    **0 / 720 / 1440 px** at P = 0 / 3.5 / 7.
+    (b) **B1 grain:** `tools/make_grain.py` bakes a deterministic
+    128×128 RGBA noise tile (`images/grain.png`, seed 20261217,
+    23 237 B); `#grain` fixed overlay at opacity .05. Numeric A/B on a
+    flat sky patch: **σ 4.00 with grain vs 0.43 without**, mean 236.4
+    vs 242.9 — measured, not eyeballed.
+    (c) **B5 sticker badges:** "Made with love in Lagos" (−8°) and
+    "Order via WhatsApp" (+7°) dashed cream circles, visible only while
+    `body.stuck` (the story owns the viewport). Portrait re-flow:
+    Lagos `bottom:70px` clears the sticky bar, WhatsApp `top:92px`
+    clears the wrapped two-row nav (a first pass left the sticker
+    half-under the bar — caught by pixel scan of the port shot).
+    (d) **C1 sticky WhatsApp bar:** portrait only
+    (`max-aspect-ratio:9/10` — the same boundary as the engine's
+    `K`), full-width red bar wired through `data-q` → wa.me; measured
+    390×54 flush at the bottom, **432 px clear** of the state-7 phone;
+    `footer.ft` gains bottom padding on portrait so no footer line
+    hides behind it.
+    (e) **A2 magnetic CTAs:** one `pointermove` stream sets `--mx/--my`
+    (±9/±7 px, 150 px radius) on `#btn a` and `.ob`; measured lean
+    **+8.0 px → back to 0.0**. The `.rvjs .rv.in.ob` rule exists
+    because the reveal's `transform:none` (specificity 0-3-0) beat the
+    plain `.ob` transform — the first implementation was inert on
+    content CTAs.
+    (f) **A5 hero-load choreography:** `reveal()` stamps `ent0`;
+    `render()` applies a per-layer 600 ms ease-out rise (54 px DESK /
+    30 px PORT) + fade, staggered dunes 50 ms → headline 0 → tagline
+    160 ms → wordmark 300 ms → CTA 360 ms → phone 420 ms (rest 220 ms);
+    nav links stagger in CSS. Force-finished the moment P > 0.05 so
+    spec screenshots stay exact, and skipped entirely under reduced
+    motion (E1 unchanged: op 0.92, y final from frame one).
+    (g) **D1 confetti:** 26 paper-scrap rects (site token palette —
+    decoration, not food art) burst inside `#cf` at P ≥ 6.4, cleared
+    below 6.2 (hysteresis), never spawned under reduce; verified
+    26 spawned / 26 visible / 0 after exit.
+    (h) **D2 mouse parallax:** the same pointer stream, smoothed in
+    `frame()` at 0.075 lerp, depth 5–22 px per layer; measured
+    **Δ11.5 px headline vs Δ36.0 px cake_m** left→right; zero
+    deflection until the pointer first moves, off for touch/reduce.
+    (i) **D3 story rail:** 8 dots fixed at the right edge while stuck;
+    the active dot tracks `round(Pd)` (gold, ×1.7); click → `go(n)`,
+    measured landing P = 5.975…6.000 at scrollY 5400 = trackTop +
+    6·stepPx.
+    (j) **D4 skip/replay:** "Skip story ↓" while P < 6.4 smooth-scrolls
+    to `#baker` (measured y 7200 = exact); "↺ Replay story" at
+    P ≥ 6.4 runs `go(0, 1.4)` back to y 0; both hide once the stage
+    unsticks.
+    (k) **D5 ingredient bounce:** one 600 ms sine pop (16 px, 45 ms
+    stagger per ingredient/label) on entering state 1 — armed only
+    after a real wheel/touch/key gesture or `__JC_BOUNCE()`, so spec
+    screenshots stay pixel-exact (idle drift measured 0.0 px);
+    measured max pop Δ15.9 px off the settled y (the 16 px envelope's
+    peak), sampled by re-arming the bounce deterministically after P
+    settles — arming on arrival raced the `goto()` lerp and the QA
+    sample could land after the envelope had finished (caught as a
+    one-in-three flake, then fixed on both sides).
+    Structural notes: the new "stage still owns the viewport" test is
+    `track.bottom > innerHeight − 2` — at P = 7 the track's bottom
+    sits **exactly** on the viewport bottom, so the obvious `+ 1`
+    (copied from the nav's solid rule) made replay/stickers vanish at
+    state 7 (caught by P10b); and the QA wait for skip now polls for a
+    *stable* scrollY because Chromium's smooth scroll kept running
+    after the target was within 40 px and overwrote the next
+    `__JC_GOTO()` jump.
 
 ## Verification notes (numeric, not eyeballed)
 
@@ -347,6 +424,14 @@ pipeline does not produce them) — left in place, harmless.
   spec P-pair; every pair ≫ threshold on both viewports.
 - Missing-file and pour-fallback paths simulated by aborting
   `images/i_flour.webp` and `images/pour.webp` in the browser.
+- Polish round (item 22): every verdict numeric — grain A/B patch
+  σ 4.00 → 0.43 (PIL over the screenshots), drip width 0/720/1440 px,
+  entrance op 0.05 → 0.92 with a 51 px rise (Δ ≤ 1 px under reduce),
+  parallax Δ11.5 px (headline) vs Δ36.0 px (cake_m), bounce max Δ15.9 px
+  (16 px envelope) with 0.0 px idle drift, confetti 26/26/0, bar red-fraction 0.778
+  (mean R−G 128) and 432 px phone clearance, sticker crops red 1480 /
+  451 (DESK) and 294/294 (PORT, above the bar), rail gold dot 76 px —
+  via `qa/qa-polish.js` (28 checks) plus PIL scans of the fresh shots.
 
 ## What follows the prompt verbatim
 

@@ -496,9 +496,17 @@
 
   /* ---------- render ---------- */
   function mix(a, b, t) { return Math.round(lerp(a, b, t)); }
-  function render(P) {
+  function render(P, now) {
+    now = now || performance.now();
+    if (ent0 !== null && P > 0.05) ent0 = null;   /* A5: once the story
+                                     moves, the entrance is finished */
+    /* D5: one bounce per entry into state 1 — and only after a real
+       wheel/touch/key gesture, so spec screenshots stay pixel-exact */
+    if (P < 0.75 || P > 1.45) { bncT = -1; bncArmed = true; }
+    else if (bncArmed && userAct && !reduce) { bncT = now; bncArmed = false; }
     var i = Math.min(6, Math.floor(P)), t = P - i, A = S[i], B = S[i + 1],
-        id, l, a, b, x, y, o, px, py, tt, wr;
+        id, l, a, b, x, y, o, px, py, tt, wr,
+        risePx = K ? 30 : 54;
     for (id in LY) {
       l = LY[id]; a = A[id]; b = B[id];
       if (!a || !b) continue;
@@ -516,6 +524,29 @@
       }
       px = ox + sx(x) * u;
       py = oy + y * u;
+      /* D2 mouse parallax: small per-layer depth, smoothed in frame() */
+      var dp = depth(id);
+      px += parX * dp;
+      py += parY * dp * 0.6;
+      /* A5 hero-load choreography: staggered rise + fade after reveal()
+         (clocks are ms: delay in ED is seconds -> x1000, ramp 600ms) */
+      if (ent0 !== null) {
+        var e = clamp((now - ent0 -
+                       (ED[id] != null ? ED[id] : 0.22) * 1000) / 600,
+                      0, 1),
+            et = 1 - (1 - e) * (1 - e) * (1 - e);
+        py += (1 - et) * risePx;
+        o *= et;
+      }
+      /* D5 bounce: six ingredients + their labels pop on arrival */
+      if (bncT > 0) {
+        var gi = id.indexOf('lb_') === 0 ? ING.indexOf(id.slice(3))
+                                         : ING.indexOf(id);
+        if (gi >= 0) {
+          var bt = clamp((now - bncT - gi * 45) / 600, 0, 1);
+          if (bt < 1) py -= Math.sin(bt * Math.PI) * 16;
+        }
+      }
       if (l.txt) {
         l.el.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)' +
           (l.c ? ' translate(-50%,-50%)' : '');
@@ -529,9 +560,13 @@
       }
       l.el.style.opacity = o;
     }
-    var dn = lerp(DN[i], DN[i + 1], t);
-    dun.style.transform = 'translate3d(' + GEO.dl + 'px,' +
-      (GEO.dt + dn * u) + 'px,0)';
+    var dn = lerp(DN[i], DN[i + 1], t), dEnt = 1;
+    if (ent0 !== null) {                    /* A5: dunes rise in too */
+      var de = clamp((now - ent0 - 50) / 600, 0, 1);
+      dEnt = 1 - (1 - de) * (1 - de) * (1 - de);
+    }
+    dun.style.transform = 'translate3d(' + (GEO.dl + parX * 5) + 'px,' +
+      (GEO.dt + dn * u + (1 - dEnt) * risePx) + 'px,0)';
     var fd = dn > 0 ? GEO.fd * Math.min(1, dn / DN[1]) : 0,
         fs = GEO.fw / 400, cyy = GEO.fy + GEO.fh / 2 + fd;
     LY.fl_l.el.style.transform = 'translate3d(' +
@@ -555,11 +590,16 @@
     compute(); sizes(); compute();
     stepPx = Math.max(320, innerHeight);
     track.style.height = (7 * stepPx + innerHeight) + 'px';
-    trackTop = track.getBoundingClientRect().top + scrollY;
+    var tr = track.getBoundingClientRect();
+    trackTop = tr.top + scrollY;
+    stuck = tr.bottom > innerHeight - 2;
   }
   function getP() { return clamp((scrollY - trackTop) / stepPx, 0, 7); }
   var Pd = 0, lastY = 0, dir = 1, lastAt = 0, pend = false,
       touching = false, settle = null, hold = false;
+  /* polish round (item 22) state — declared here so layout()/render()
+     can read them the moment the IIFE runs */
+  var stuck = false, userAct = false, ent0 = null, bncT = -1, bncArmed = true;
   function go(tg, dur) {
     var y1 = trackTop + tg * stepPx;
     if (reduce) { scrollTo(0, y1); return; }
@@ -567,6 +607,10 @@
   }
   function ease(t) { return Math.sin(t * Math.PI / 2); }
   addEventListener('scroll', function () {
+    /* "stuck" = the stage still owns the viewport. At exactly P=7 the
+       track's bottom sits ON the viewport bottom, so the boundary is
+       innerHeight-2 (state 7 must keep rail/replay/stickers alive). */
+    stuck = track.getBoundingClientRect().bottom > innerHeight - 2;
     if (settle) return;
     var y = scrollY;
     if (y !== lastY) { dir = y > lastY ? 1 : -1; lastY = y; }
@@ -577,6 +621,7 @@
     addEventListener(n, function () {
       settle = null;
       hold = false;
+      userAct = true;               /* D5: a real human is driving */
       if (n === 'touchstart') touching = true;
     }, { passive: true });
   });
@@ -585,6 +630,7 @@
     lastAt = performance.now();
   }, { passive: true });
   addEventListener('keydown', function (e) {
+    userAct = true;                 /* D5: keyboard counts as intent too */
     var P = getP(), k = e.key, tg = null;
     if (scrollY > trackTop + 7 * stepPx - 2 ||
         e.metaKey || e.ctrlKey || e.altKey) return;
@@ -603,7 +649,30 @@
     var Pt = getP();
     Pd = reduce ? Pt : Pd + (Pt - Pd) * 0.14;
     if (Math.abs(Pt - Pd) < 0.0005) Pd = Pt;
-    render(Pd);
+    /* polish round (item 22): smoothing + chrome driven by one loop */
+    if (reduce) { parX = parY = tparX = tparY = 0; }
+    else {
+      parX += (tparX - parX) * 0.075;
+      parY += (tparY - parY) * 0.075;
+    }
+    if (dripI) dripI.style.width = (Pd / 7 * 100).toFixed(2) + '%';
+    var pi = Math.round(clamp(Pd, 0, 7));
+    if (pi !== lastPi) {                       /* D3 active dot */
+      if (railDots[lastPi]) railDots[lastPi].classList.remove('on');
+      if (railDots[pi]) railDots[pi].classList.add('on');
+      lastPi = pi;
+    }
+    railEl.classList.toggle('on', stuck);
+    skipEl.classList.toggle('on', stuck && Pd < 6.4);
+    replayEl.classList.toggle('on', stuck && Pd >= 6.4);
+    document.body.classList.toggle('stuck', stuck);
+    if (Pd >= 6.4 && !cfOn && !reduce) spawnCf();       /* D1 confetti */
+    else if (Pd < 6.2 && cfOn) {
+      cfEl.classList.remove('go');
+      cfEl.innerHTML = '';
+      cfOn = false;
+    }
+    render(Pd, now);
     if (settle) {
       var kk = (now - settle.t0) / settle.d;
       if (kk >= 1) {
@@ -646,6 +715,112 @@
                    behavior: reduce ? 'auto' : 'smooth' });
       });
     });
+
+  /* ---------- polish round (REPORT item 22) ---------- */
+  var dripI = document.querySelector('#drip i'),
+      railEl = document.getElementById('rail'),
+      skipEl = document.getElementById('skip'),
+      replayEl = document.getElementById('replay'),
+      cfEl = document.getElementById('cf'),
+      railDots = [], lastPi = -1, cfOn = false;
+
+  /* A5 entrance delays (seconds after reveal); default 0.22 for layers
+     not listed — hero text first, CTA last */
+  var ED = { dunes: 0.05, headline: 0, blends: 0.10, tag: 0.16,
+             mark: 0.30, btn: 0.36, phone: 0.42 };
+  /* D2 parallax depth per layer (px at full deflection) */
+  var DEPTH = { dunes: 5, headline: 7, blends: 7, tag: 8, mark: 9,
+                btn: 10, phone: 10, fl_l: 16, fl_r: 16, bowl: 14,
+                bowlf: 14, whisk: 15, pour: 14, pan: 14, plinth_l: 20,
+                plinth_r: 20, plinth_m: 22, cake_l: 20, cake_r: 20,
+                cake_m: 22, top_l: 20, top_r: 20 };
+  function depth(id) {
+    if (DEPTH[id] != null) return DEPTH[id];
+    if (id.indexOf('lb_') === 0) return 12;
+    if (ING.indexOf(id) >= 0) return 13;
+    return 10;
+  }
+
+  /* D1 confetti: paper scraps (rects, not food art) burst at state 7 */
+  var CF = ['#FFF5E8', '#D4A437', '#FFE3DC', '#B3121D', '#FFFFFF', '#6B0A12'];
+  function spawnCf() {
+    var html = '', i;
+    for (i = 0; i < 26; i++) {
+      html += '<i class="cf" style="left:' + (Math.random() * 100).toFixed(1) +
+        '%;width:' + (5 + Math.random() * 6).toFixed(1) +
+        'px;height:' + (8 + Math.random() * 10).toFixed(1) +
+        'px;background:' + CF[i % CF.length] + ';--dx:' +
+        (Math.random() * 120 - 60).toFixed(0) + 'px;--dr:' +
+        (180 + Math.random() * 540).toFixed(0) + 'deg;--d:' +
+        (1.5 + Math.random() * 1.1).toFixed(2) + 's;--dl:' +
+        (Math.random() * 0.5).toFixed(2) + 's"></i>';
+    }
+    cfEl.classList.remove('go');
+    cfEl.innerHTML = html;
+    void cfEl.offsetWidth;          /* reflow: (re)start the animation */
+    cfEl.classList.add('go');
+    cfOn = true;
+  }
+
+  /* D3 story rail: eight clickable dots, one per state */
+  for (var ri = 0; ri < 8; ri++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Story stage ' + n);
+      b.addEventListener('click', function () {
+        hold = false; pend = false;
+        go(n, clamp(Math.abs(n - Pd), 0.4, 1.4));
+      });
+      railEl.appendChild(b);
+      railDots.push(b);
+    })(ri);
+  }
+
+  /* D4 skip story -> first content section; replay -> back to the top */
+  skipEl.addEventListener('click', function () {
+    var el = document.getElementById('baker');
+    if (!el) return;
+    settle = null; pend = false; hold = false;
+    scrollTo({ top: el.getBoundingClientRect().top + scrollY,
+               behavior: reduce ? 'auto' : 'smooth' });
+  });
+  replayEl.addEventListener('click', function () {
+    settle = null; pend = false; hold = false;
+    go(0, 1.4);
+  });
+
+  /* A2 magnetic CTAs + D2 parallax share one pointer stream */
+  var parX = 0, parY = 0, tparX = 0, tparY = 0,
+      MAGS = Array.prototype.slice.call(
+        document.querySelectorAll('#btn a, .ob')),
+      fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function magnetReset() {
+    MAGS.forEach(function (el) {
+      el.style.setProperty('--mx', '0px');
+      el.style.setProperty('--my', '0px');
+    });
+  }
+  addEventListener('pointermove', function (e) {
+    if (reduce || e.pointerType === 'touch') return;
+    tparX = (e.clientX / innerWidth - 0.5) * 2;
+    tparY = (e.clientY / innerHeight - 0.5) * 2;
+    if (!fine) return;
+    for (var i = 0; i < MAGS.length; i++) {
+      var el = MAGS[i], r = el.getBoundingClientRect(),
+          dx = e.clientX - (r.left + r.width / 2),
+          dy = e.clientY - (r.top + r.height / 2),
+          d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 150) {
+        el.style.setProperty('--mx', clamp(dx * 0.16, -9, 9).toFixed(1) + 'px');
+        el.style.setProperty('--my', clamp(dy * 0.16, -7, 7).toFixed(1) + 'px');
+      } else {
+        el.style.setProperty('--mx', '0px');
+        el.style.setProperty('--my', '0px');
+      }
+    }
+  }, { passive: true });
+  document.addEventListener('mouseleave', magnetReset);
 
   /* ---------- assets ---------- */
   function loadAssets() {
@@ -695,6 +870,7 @@
   function reveal() {
     if (revealed) return;
     revealed = true;
+    if (!reduce) ent0 = performance.now();   /* A5 choreography clock */
     layout();
     render(getP());
     document.body.classList.add('go');
@@ -731,6 +907,10 @@
     render(p);
   };
   window.__JC_LAYOUT = function () { layout(); render(getP()); };
+  window.__JC_BOUNCE = function () { userAct = true; bncArmed = true;
+                                     bncT = -1; };  /* QA: arm/restart D5 */
+  window.__JC_ENT = function () { return { ent0: ent0, reduce: reduce,
+                                           P: getP(), now: performance.now() }; };
 })();
 
 /* ============================================================

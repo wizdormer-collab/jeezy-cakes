@@ -22,11 +22,24 @@
 <body>
 <nav id="nav"><a class="brand" href="#"><img class="logo" src="images/logo-mark.png" alt="">Jeezy cakes</a><ul><li><a href="#menu">MENU</a></li><li><a href="#flavours">FLAVOURS</a></li><li><a href="#how">ORDER</a></li><li><a href="#contact">CONTACT</a></li></ul></nav>
 
+<!-- polish round (REPORT item 22): scroll-progress drip (A4), film grain
+     (B1), sticker badges (B5), sticky WhatsApp bar (C1), story rail (D3),
+     skip/replay (D4) — all fixed, all local, none of them <img>. -->
+<div id="drip" aria-hidden="true"><i></i></div>
+<div id="grain" aria-hidden="true"></div>
+<div id="stkLagos" class="stk" aria-hidden="true">Made with love<br>in Lagos</div>
+<div id="stkWa" class="stk" aria-hidden="true">Order via<br>WhatsApp</div>
+<a id="waBar" data-q="an order" href="https://wa.me/2349136082194">Order via WhatsApp</a>
+<div id="rail" aria-label="Story stages"></div>
+<button type="button" id="skip">Skip story &darr;</button>
+<button type="button" id="replay">&#8634; Replay story</button>
+
 <!-- One sticky stage; every story layer (z 3–13) is appended by js/script.js
      as an <img> layer sized from images/assets.json. -->
 <div id="track">
 <div id="stage">
   <div class="bg" id="bgSky"></div><div class="bg" id="bgField"></div><div class="bg" id="bgProd"></div>
+  <div id="cf" aria-hidden="true"></div>
 </div>
 </div>
 
